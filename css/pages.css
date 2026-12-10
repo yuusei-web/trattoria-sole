@@ -1,0 +1,1349 @@
+/* ==========================================================================
+   Trattoria SOLE (トラットリア ソーレ) - 下層ページスタイルシート (pages.css)
+   お料理メニュー、ワインリスト、オンライン予約ページの各レイアウトを定義します。
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. メニューページ (menu.html)
+   -------------------------------------------------------------------------- */
+.menu-page-section {
+  padding: 60px 0 100px;
+}
+
+/* カテゴリー切り替えタブナビゲーション */
+.menu-category-nav {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 60px;
+  position: sticky;
+  top: var(--header-offset, 155px); /* 実際のヘッダー高さ(JSで自動計測)に合わせ、ヘッダー裏に隠れないようにする */
+  z-index: 100;
+  background: rgba(250, 246, 238, 0.95);
+  backdrop-filter: blur(8px);
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(201, 169, 110, 0.25);
+}
+
+.category-tab-btn {
+  padding: 10px 24px;
+  border-radius: 30px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-brown);
+  border: 1px solid rgba(201, 169, 110, 0.4);
+  background: var(--color-ivory-light);
+  transition: var(--transition-smooth);
+}
+
+.category-tab-btn:hover,
+.category-tab-btn.active {
+  background: var(--color-wine);
+  color: var(--color-white);
+  border-color: var(--color-wine);
+  box-shadow: 0 4px 14px rgba(114, 47, 55, 0.25);
+}
+
+/* メニューグループ（前菜、パスタ、メイン、ドルチェ等） */
+.menu-group {
+  margin-bottom: 80px;
+  scroll-margin-top: calc(var(--header-offset, 155px) + 90px); /* ヘッダー＋カテゴリナビ分の余白 */
+}
+
+.menu-group-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.menu-group-en {
+  font-family: var(--font-serif-en);
+  font-size: 1.1rem;
+  letter-spacing: 0.25em;
+  color: var(--color-gold);
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.menu-group-ja {
+  font-size: 2rem;
+  color: var(--color-wine);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+
+.menu-group-desc {
+  font-size: 0.95rem;
+  color: var(--color-brown-light);
+  margin-top: 10px;
+}
+
+/* メニューカードグリッド */
+.menu-items-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.menu-item-card {
+  background: var(--color-ivory-light);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  border: 1px solid rgba(201, 169, 110, 0.25);
+  display: flex;
+  flex-direction: column;
+  transition: var(--transition-smooth);
+}
+
+.menu-item-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--color-gold);
+}
+
+.menu-item-thumb {
+  height: 220px;
+  overflow: hidden;
+  position: relative;
+}
+
+.menu-item-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+/* ティラミス写真：縦長構図で被写体（お皿・フォーク）が下寄りのため、適切なフォーカスを設定 */
+.menu-item-thumb img[alt*="ティラミス"] {
+  object-position: center 80%;
+}
+
+.menu-item-card:hover .menu-item-thumb img {
+  transform: scale(1.06);
+}
+
+.menu-item-info {
+  padding: 26px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex-grow: 1;
+}
+
+.menu-item-name {
+  font-size: 1.18rem;
+  font-weight: 600;
+  color: var(--color-wine);
+  margin-bottom: 4px;
+  line-height: 1.42;
+  letter-spacing: 0.03em;
+  text-wrap: balance;             /* 料理名が複数行になる場合の均等配分 */
+  word-break: normal;             /* 単語途中の不自然な強制切断を防止 */
+  overflow-wrap: break-word;
+  line-break: strict;             /* 句読点・促音などの厳密な禁則処理 */
+}
+
+.menu-item-it {
+  font-family: var(--font-serif-en);
+  font-size: 0.85rem;
+  color: var(--color-gold);
+  letter-spacing: 0.06em;
+  line-height: 1.4;
+  margin-bottom: 12px;
+  display: block;
+  hyphens: none;                  /* 英語・イタリア語の単語途中のハイフン分断を防止 */
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+.menu-item-desc {
+  font-size: 0.92rem;
+  line-height: 1.85;
+  color: var(--color-brown);
+  margin-bottom: 20px;
+  flex-grow: 1;
+  text-wrap: pretty;              /* 段落最後の1文字落ちを防止 */
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+.menu-item-price {
+  font-family: var(--font-serif-en);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--color-brown-dark);
+  border-top: 1px dashed rgba(201, 169, 110, 0.35);
+  padding-top: 14px;
+  margin-top: auto;
+  white-space: nowrap;            /* 金額・通貨記号・税込の不自然な折り返しを防止 */
+  font-variant-numeric: tabular-nums;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.menu-item-price small {
+  font-family: var(--font-serif-ja);
+  font-size: 0.8rem;
+  font-weight: normal;
+  color: #888;
+  margin-left: 6px;
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   コースメニューカード (menu.html - 写真付きコース一覧)
+   -------------------------------------------------------------------------- */
+.course-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.course-detail-card {
+  background: var(--color-ivory-light);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  border: 1px solid rgba(201, 169, 110, 0.3);
+  display: flex;
+  flex-direction: column;
+  transition: var(--transition-smooth);
+  position: relative;
+}
+
+.course-detail-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--color-gold);
+}
+
+.course-detail-card.special {
+  border: 2px solid var(--color-gold);
+  box-shadow: 0 10px 30px rgba(201, 169, 110, 0.2);
+}
+
+.course-thumb {
+  height: 220px;
+  overflow: hidden;
+  position: relative;
+}
+
+.course-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.course-detail-card:hover .course-thumb img {
+  transform: scale(1.06);
+}
+
+.course-detail-body {
+  padding: 28px 24px 30px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.course-detail-body .course-en-name {
+  font-family: var(--font-serif-en);
+  font-size: 0.85rem;
+  letter-spacing: 0.2em;
+  color: var(--color-gold);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.course-detail-body .course-title {
+  font-size: 1.55rem;
+  font-weight: 600;
+  color: var(--color-wine);
+  margin-bottom: 8px;
+  line-height: 1.35;
+  letter-spacing: 0.04em;
+  text-wrap: balance;             /* コース名の均等配分 */
+  word-break: normal;
+  line-break: strict;
+}
+
+.course-detail-body .course-price {
+  font-family: var(--font-serif-en);
+  font-size: 2.1rem;
+  font-weight: 700;
+  color: var(--color-wine);
+  margin-bottom: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px dashed rgba(201, 169, 110, 0.3);
+  white-space: nowrap;            /* 価格の改行防止 */
+  font-variant-numeric: tabular-nums;
+}
+
+.course-detail-body .course-price span {
+  font-size: 0.85rem;
+  font-weight: normal;
+  color: var(--color-brown-light);
+  margin-left: 6px;
+}
+
+.course-detail-body .course-features {
+  margin-bottom: 24px;
+  flex-grow: 1;
+}
+
+.course-detail-body .course-features li {
+  font-size: 0.88rem;
+  line-height: 1.75;
+  color: var(--color-brown);
+  margin-bottom: 8px;
+  padding-left: 18px;
+  position: relative;
+  word-break: normal;             /* 枠外突き抜けを防止し自然に折り返し */
+  overflow-wrap: break-word;
+}
+
+.course-detail-body .course-features li::before {
+  content: "❖";
+  position: absolute;
+  left: 0;
+  color: var(--color-gold);
+  font-size: 0.7rem;
+  top: 1px;
+}
+
+/* --------------------------------------------------------------------------
+   2. ワインページ (wine.html)
+   -------------------------------------------------------------------------- */
+.wine-page-section {
+  padding: 60px 0 100px;
+}
+
+/* ソムリエ紹介ブロック */
+.sommelier-block {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 50px;
+  align-items: center;
+  background: var(--color-ivory-light);
+  border: 1px solid rgba(201, 169, 110, 0.3);
+  border-radius: 12px;
+  padding: 40px;
+  margin-bottom: 90px;
+  box-shadow: var(--shadow-card);
+}
+
+.sommelier-img-wrap {
+  border-radius: 8px;
+  overflow: hidden;
+  height: 420px;
+  box-shadow: 0 8px 24px rgba(62, 39, 35, 0.12);
+}
+
+.sommelier-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.sommelier-role {
+  font-family: var(--font-serif-en);
+  font-size: 0.95rem;
+  letter-spacing: 0.25em;
+  color: var(--color-gold);
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.sommelier-name {
+  font-size: 2.1rem;
+  color: var(--color-wine);
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.sommelier-quote {
+  font-size: 1.15rem;
+  color: var(--color-brown-dark);
+  font-weight: 600;
+  font-style: italic;
+  border-left: 3px solid var(--color-gold);
+  padding-left: 18px;
+  margin-bottom: 22px;
+  line-height: 1.7;
+}
+
+.sommelier-desc {
+  font-size: 0.95rem;
+  line-height: 2.0;
+  color: var(--color-brown);
+}
+
+/* ペアリング提案カード */
+.pairing-section {
+  margin-bottom: 80px;
+}
+
+.pairing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.pairing-card {
+  background: var(--color-ivory-light);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  border: 1px solid rgba(201, 169, 110, 0.3);
+  display: flex;
+  flex-direction: column;
+}
+
+.pairing-thumb {
+  position: relative;
+  height: 220px;
+  overflow: hidden;
+}
+
+.pairing-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pairing-match-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: var(--color-wine);
+  color: var(--color-white);
+  font-family: var(--font-serif-en);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+.pairing-body {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.pairing-dish-name {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--color-brown-dark);
+  margin-bottom: 4px;
+  line-height: 1.4;
+  letter-spacing: 0.03em;
+  text-wrap: balance;             /* 料理名の均等配分 */
+  word-break: normal;             /* 不自然な文字分断を防止 */
+  overflow-wrap: break-word;
+  line-break: strict;
+}
+
+.pairing-wine-name {
+  font-size: 0.95rem;
+  color: var(--color-wine);
+  font-weight: 600;
+  margin-bottom: 14px;
+  border-bottom: 1px solid rgba(201, 169, 110, 0.25);
+  padding-bottom: 8px;
+  line-height: 1.45;
+  word-break: normal;             /* 長いワイン名が枠外に突き抜けるのを完全防止 */
+  overflow-wrap: break-word;
+}
+
+.pairing-desc {
+  font-size: 0.9rem;
+  line-height: 1.85;
+  color: var(--color-brown);
+  text-wrap: pretty;              /* 1文字落ち防止 */
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+/* 3. ワインリスト一覧カード (ワインカタログ) */
+.wine-category-block {
+  margin-bottom: 70px;
+}
+
+.wine-category-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 28px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid rgba(201, 169, 110, 0.35);
+}
+
+.wine-cat-main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.wine-cat-icon {
+  font-size: 1.5rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.wine-cat-name {
+  font-size: 1.65rem;
+  font-weight: 600;
+  color: var(--color-wine);
+  letter-spacing: 0.05em;
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  line-height: 1.35;
+}
+
+.wine-cat-name-ja {
+  white-space: nowrap;            /* 日本語名が途中で分断されない */
+  word-break: normal;
+}
+
+.wine-cat-name-en {
+  font-family: var(--font-serif-en);
+  font-size: 1.05rem;
+  color: var(--color-gold);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  white-space: nowrap;            /* イタリア語名が途中で切れない */
+}
+
+.wine-cat-count {
+  font-family: var(--font-serif-en);
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+  color: var(--color-gold);
+  text-transform: uppercase;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.wine-list-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.wine-card {
+  background: var(--color-ivory-light);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  border: 1px solid rgba(201, 169, 110, 0.28);
+  display: flex;
+  flex-direction: column;
+  transition: var(--transition-smooth);
+}
+
+.wine-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--color-gold);
+}
+
+.wine-card-thumb {
+  height: 220px;
+  overflow: hidden;
+  position: relative;
+  background-color: #f0e9df;
+}
+
+.wine-card-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+/* ワインボトル単体の商品画像はラベル・ボトル全体が見えるよう contain で美しく表示 */
+.wine-card-thumb img[src*="wine_"] {
+  object-fit: contain;
+  padding: 14px 10px;
+  background-color: #fbf8f3;
+}
+
+.wine-card:hover .wine-card-thumb img {
+  transform: scale(1.06);
+}
+
+.wine-card-body {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex-grow: 1;
+}
+
+.wine-name-ja {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--color-wine);
+  margin-bottom: 4px;
+  line-height: 1.42;
+  letter-spacing: 0.03em;
+  text-wrap: balance;             /* 長いワイン名の行バランス調整 */
+  word-break: normal;             /* 枠突き抜けを完全防止し自然に折り返し */
+  overflow-wrap: break-word;
+  line-break: strict;
+}
+
+.wine-name-en {
+  font-family: var(--font-serif-en);
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  line-height: 1.4;
+  color: var(--color-gold);
+  margin-bottom: 12px;
+  hyphens: none;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+.wine-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--color-brown-light);
+  margin-bottom: 14px;
+  padding: 8px 12px;
+  background: rgba(201, 169, 110, 0.1);
+  border-radius: 4px;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+.wine-taste-desc {
+  font-size: 0.88rem;
+  line-height: 1.85;
+  color: var(--color-brown);
+  margin-bottom: 20px;
+  text-wrap: pretty;              /* 最後の1文字落ちを防止 */
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+.wine-price-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px dashed rgba(201, 169, 110, 0.35);
+  padding-top: 14px;
+  margin-top: auto;
+  white-space: nowrap;            /* 価格表示の改行防止 */
+}
+
+.wine-price-item {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.wine-price-label {
+  font-family: var(--font-serif-en);
+  font-size: 0.78rem;
+  color: var(--color-brown-light);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.wine-price-val {
+  font-family: var(--font-serif-en);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-brown-dark);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* --------------------------------------------------------------------------
+   3. 予約ページ (reservation.html)
+   -------------------------------------------------------------------------- */
+.reservation-layout {
+  padding: 60px 0 100px;
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.form-card {
+  background: var(--color-ivory-light);
+  border-radius: 14px;
+  padding: 50px 44px;
+  box-shadow: var(--shadow-card);
+  border: 1px solid rgba(201, 169, 110, 0.35);
+}
+
+.form-notice-box {
+  background: rgba(201, 169, 110, 0.12);
+  border: 1px solid rgba(201, 169, 110, 0.4);
+  border-radius: 8px;
+  padding: 18px 22px;
+  font-size: 0.88rem;
+  line-height: 1.8;
+  color: var(--color-brown-dark);
+  margin-bottom: 36px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.form-label {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--color-brown-dark);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;            /* ラベルとバッジの不自然な折り返し防止 */
+}
+
+.badge-required {
+  background: var(--color-wine);
+  color: var(--color-white);
+  font-size: 0.7rem;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.badge-optional {
+  background: #9e8e81;
+  color: var(--color-white);
+  font-size: 0.7rem;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-weight: normal;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.form-control {
+  width: 100%;
+  padding: 13px 16px;
+  border: 1px solid rgba(201, 169, 110, 0.45);
+  border-radius: 6px;
+  background: #FFFFFF;
+  font-size: 0.95rem;
+  color: var(--color-brown-dark);
+  transition: var(--transition-smooth);
+}
+
+.form-control:focus {
+  border-color: var(--color-wine);
+  box-shadow: 0 0 0 3px rgba(114, 47, 55, 0.15);
+}
+
+.error-message {
+  font-size: 0.8rem;
+  color: var(--color-error);
+  min-height: 18px;
+}
+
+/* 予約ページ サイドバー */
+.sidebar-box {
+  background: var(--color-ivory-light);
+  border-radius: 12px;
+  padding: 28px 32px;
+  margin-top: 32px;
+  border: 1px solid rgba(201, 169, 110, 0.35);
+  box-shadow: var(--shadow-card);
+}
+
+.sidebar-box.tel-box {
+  background: linear-gradient(135deg, #FAF6EE 0%, #F5E6D3 100%);
+  border: 1px solid var(--color-gold);
+}
+
+.sidebar-box.tel-box h3 {
+  font-family: var(--font-serif-en);
+  color: var(--color-gold);
+  font-size: 1.15rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.tel-num {
+  font-family: var(--font-serif-en);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-wine);
+  letter-spacing: 0.08em;
+  display: block;
+  margin: 10px 0 6px;
+}
+
+.policy-list {
+  padding-left: 18px;
+  font-size: 0.88rem;
+  line-height: 1.85;
+  color: var(--color-brown);
+}
+
+.policy-list li {
+  list-style-type: disc;
+  margin-bottom: 8px;
+}
+
+/* ==========================================================================
+   予約確認・完了モーダル (Modal Dialogs)
+   画面中央配置、単一コンテナ、適切な最大幅、整列、レスポンシブ対応
+   ========================================================================== */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(30, 15, 12, 0.72); /* ボルドーがかった上質な暗色透過 */
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s ease, visibility 0.35s ease;
+  overflow-y: auto;
+}
+
+.modal-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* 予約内容の確認コンテナ（PCで左右に十分な余白を確保した中央配置） */
+.modal-content {
+  background: var(--color-ivory-light);
+  border: 1px solid rgba(201, 169, 110, 0.4);
+  border-radius: 14px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+  width: 100%;
+  max-width: 680px; /* コンテンツの最大幅を適切に設定 */
+  margin-inline: auto; /* 画面中央に配置 */
+  padding: 44px 40px;
+  position: relative;
+  transform: translateY(20px) scale(0.98);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal-overlay.active .modal-content {
+  transform: translateY(0) scale(1);
+}
+
+/* 予約内容の見出し（読みやすい左揃えを基本とする） */
+.modal-title {
+  font-size: 1.6rem;
+  color: var(--color-wine);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  margin-bottom: 8px;
+  text-align: left;
+  border-bottom: 2px solid rgba(201, 169, 110, 0.35);
+  padding-bottom: 12px;
+}
+
+/* 説明文（読みやすい左揃え） */
+.modal-subtitle {
+  font-size: 0.92rem;
+  color: var(--color-brown-light);
+  line-height: 1.7;
+  margin-bottom: 24px;
+  text-align: left;
+}
+
+/* 予約情報一覧テーブル（項目名と値の整列、均等な間隔） */
+.modal-confirm-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 30px;
+  background: rgba(250, 246, 238, 0.7);
+  border: 1px solid rgba(201, 169, 110, 0.3);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.modal-confirm-table tbody tr {
+  border-bottom: 1px solid rgba(201, 169, 110, 0.2);
+}
+
+.modal-confirm-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.modal-confirm-table th {
+  width: 30%;
+  padding: 13px 18px;
+  text-align: left;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-brown-dark);
+  background: rgba(201, 169, 110, 0.12);
+  vertical-align: top;
+  white-space: nowrap;
+}
+
+.modal-confirm-table td {
+  padding: 13px 18px;
+  text-align: left;
+  font-size: 0.95rem;
+  color: var(--color-brown-dark);
+  line-height: 1.6;
+  word-break: break-word;
+}
+
+/* 操作ボタン群（自然な配置、左右の余白やボタン間隔の統一） */
+.modal-btn-group {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  margin-top: 24px;
+  padding-top: 10px;
+}
+
+.modal-btn-group .btn {
+  padding: 13px 26px;
+  font-size: 0.95rem;
+  border-radius: 6px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition-smooth);
+}
+
+.modal-btn-group #btnCloseConfirm {
+  flex: 0 0 auto;
+  min-width: 130px;
+}
+
+.modal-btn-group #btnFinalSubmit {
+  flex: 1;
+}
+
+/* 予約完了メッセージモーダル（位置関係・コンテナ統一） */
+.complete-icon {
+  width: 68px;
+  height: 68px;
+  background: var(--color-wine);
+  color: var(--color-gold);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.2rem;
+  margin: 0 auto 20px;
+  box-shadow: 0 6px 18px rgba(114, 47, 55, 0.25);
+}
+
+#completeModal .modal-title {
+  text-align: center;
+  border-bottom: none;
+  padding-bottom: 0;
+  margin-bottom: 12px;
+}
+
+#completeModal .modal-subtitle {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+/* 確認用デモ表示バッジ */
+.modal-demo-badge {
+  background: rgba(201, 169, 110, 0.14);
+  border: 1px solid rgba(201, 169, 110, 0.45);
+  border-radius: 8px;
+  padding: 16px 20px;
+  font-size: 0.88rem;
+  line-height: 1.8;
+  color: var(--color-brown-dark);
+  margin-bottom: 28px;
+  text-align: left;
+}
+
+#completeModal .modal-btn-group {
+  justify-content: center;
+}
+
+#completeModal #btnCloseComplete {
+  min-width: 180px;
+}
+
+/* --------------------------------------------------------------------------
+   4. 下層ページ レスポンシブ対応
+   -------------------------------------------------------------------------- */
+@media screen and (max-width: 1080px) {
+  /* 中画面でカードが過剰に狭くなるのを防ぐため、2カラムへ切り替えてゆったり表示 */
+  .menu-items-grid,
+  .course-detail-grid,
+  .pairing-grid,
+  .wine-list-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 26px;
+  }
+
+  .sommelier-block {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding: 30px;
+  }
+
+  .sommelier-img-wrap {
+    height: 340px;
+    max-width: 440px;
+    margin: 0 auto;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  /* カテゴリー切り替えナビ：SP表示では固定表示を解除し、自然にスクロールアウト */
+  .menu-category-nav {
+    position: static;            /* 固定表示（sticky）を解除し、スクロール時に自然に画面外へ流れる仕様に変更 */
+    top: auto;
+    z-index: 1;
+    background: transparent;     /* 固定用の半透明背景・ブラーを解除 */
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    gap: 8px;
+    padding: 10px 0 24px;
+    margin-bottom: 36px;
+    border-bottom: 1px dashed rgba(201, 169, 110, 0.35);
+  }
+
+  .category-tab-btn {
+    padding: 8px 16px;
+    font-size: 0.82rem;
+    white-space: nowrap;          /* タブボタン内の改行防止 */
+  }
+
+  /* SP表示でタブタップ時のジャンプ先が固定ヘッダーに隠れないよう余白を確保 */
+  .menu-group {
+    margin-bottom: 60px;
+    scroll-margin-top: calc(var(--header-height-mobile) + 20px);
+  }
+
+  .menu-items-grid,
+  .course-detail-grid,
+  .pairing-grid,
+  .wine-list-grid {
+    grid-template-columns: 1fr;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  /* 料理メニュー：SP表示で料理の盛り付け・お皿全体が美しく見えるよう4:3比率を採用 */
+  .menu-item-thumb {
+    height: auto;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+  }
+
+  .menu-item-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center; /* 料理の中心にフォーカス */
+  }
+
+  /* ティラミス：被写体がお皿ごと下半分に集中しているため、object-positionを下寄りに指定してお皿全体を表示 */
+  .menu-item-thumb img[alt*="ティラミス"] {
+    object-position: center 80% !important;
+  }
+
+  /* コース詳細写真：横長に潰れず全体が見える16:10比率 */
+  .course-thumb {
+    height: auto;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+  }
+
+  .course-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+  }
+
+  /* ソムリエ写真：SP画面でもポートレート黄金比(4:5)で顔と姿勢を綺麗に表示 */
+  .sommelier-img-wrap {
+    height: auto;
+    aspect-ratio: 4 / 5;
+    max-width: 320px;
+    margin: 0 auto;
+  }
+
+  .sommelier-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 15%; /* ソムリエの表情を中心に配置 */
+  }
+
+  /* ペアリング写真：料理とワイングラスの調和全体を見せる */
+  .pairing-thumb {
+    height: auto;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+  }
+
+  .pairing-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+  }
+
+  /* ワインカード写真：スマホ幅でもボトル画像と風景画像それぞれを最適化 */
+  .wine-card-thumb {
+    height: 220px;
+    overflow: hidden;
+  }
+
+  .wine-card-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+  }
+
+  .wine-card-thumb img[src*="wine_"] {
+    object-fit: contain;
+    padding: 12px 8px;
+    background-color: #fbf8f3;
+  }
+
+  /* アラカルトメニューカード：SP表示で十分なテキスト表示幅を確保 */
+  .menu-item-info {
+    padding: 20px 18px 22px;
+  }
+
+  .menu-item-name {
+    font-size: 1.14rem;
+    line-height: 1.4;
+  }
+
+  .menu-item-it {
+    font-size: 0.8rem;
+    margin-bottom: 10px;
+  }
+
+  .menu-item-desc {
+    font-size: 0.88rem;
+    line-height: 1.78;
+    margin-bottom: 16px;
+  }
+
+  .menu-item-price {
+    font-size: 1.38rem;
+    padding-top: 12px;
+  }
+
+  /* コース詳細カード：SP表示でのパディング調整 */
+  .course-detail-body {
+    padding: 22px 18px 24px;
+  }
+
+  .course-detail-body .course-title {
+    font-size: 1.4rem;
+  }
+
+  /* ペアリングカード：SP表示でのパディング調整 */
+  .pairing-body {
+    padding: 20px 18px;
+  }
+
+  .pairing-dish-name {
+    font-size: 1.14rem;
+  }
+
+  .pairing-wine-name {
+    font-size: 0.9rem;
+    margin-bottom: 12px;
+  }
+
+  .pairing-desc {
+    font-size: 0.88rem;
+    line-height: 1.78;
+  }
+
+  /* ワインカテゴリー見出し（赤・白・泡）：SP表示での幅圧迫・不自然な改行を完全解消 */
+  .wine-category-title {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 22px;
+    padding-bottom: 12px;
+  }
+
+  .wine-cat-main {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .wine-cat-icon {
+    font-size: 1.35rem;
+    flex-shrink: 0;
+  }
+
+  .wine-cat-name {
+    font-size: 1.3rem;
+    line-height: 1.35;
+    letter-spacing: 0.04em;
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 6px 8px;
+    flex: 1;
+  }
+
+  .wine-cat-name-ja {
+    font-size: 1.3rem;
+    font-weight: 600;
+    white-space: nowrap;          /* 「スパークリングワイン」を1行で確実に維持 */
+  }
+
+  .wine-cat-name-en {
+    font-size: 0.9rem;
+    color: var(--color-gold);
+    white-space: nowrap;          /* 「(Spumante)」が途中で切れない */
+  }
+
+  .wine-cat-count {
+    font-size: 0.76rem;
+    letter-spacing: 0.12em;
+    padding: 3px 12px;
+    background: rgba(201, 169, 110, 0.12);
+    border: 1px solid rgba(201, 169, 110, 0.35);
+    border-radius: 20px;
+    margin-left: 32px;            /* アイコン分のインデントで見出しと美しく整列 */
+    align-self: flex-start;
+  }
+
+  /* ワインカード：SP表示でのパディング調整 */
+  .wine-card-body {
+    padding: 20px 18px;
+  }
+
+  .wine-name-ja {
+    font-size: 1.12rem;
+    line-height: 1.4;
+  }
+
+  .wine-name-en {
+    font-size: 0.78rem;
+    margin-bottom: 10px;
+  }
+
+  .wine-taste-desc {
+    font-size: 0.86rem;
+    line-height: 1.75;
+    margin-bottom: 16px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .form-card {
+    padding: 32px 20px;
+  }
+
+  .sidebar-box {
+    padding: 24px 20px;
+  }
+
+  .tel-num {
+    font-size: 1.65rem;
+  }
+
+  /* モーダルのスマートフォン対応 */
+  .modal-overlay {
+    padding: 16px;
+    align-items: flex-end; /* スマートフォンでは下部からせり上がる形式で操作しやすく */
+  }
+
+  .modal-content {
+    padding: 28px 20px;
+    max-height: 88vh;
+    border-radius: 12px 12px 0 0;
+  }
+
+  .modal-title {
+    font-size: 1.35rem;
+  }
+
+  .modal-confirm-table th,
+  .modal-confirm-table td {
+    padding: 10px 12px;
+    font-size: 0.85rem;
+  }
+
+  .modal-confirm-table th {
+    width: 35%;
+  }
+
+  .modal-btn-group {
+    flex-direction: column-reverse; /* 「修正する」が下、「予約送信」が上 */
+    gap: 12px;
+    width: 100%;
+  }
+
+  .modal-btn-group .btn,
+  .modal-btn-group #btnCloseConfirm,
+  .modal-btn-group #btnFinalSubmit,
+  #completeModal #btnCloseComplete {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+}

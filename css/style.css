@@ -1,0 +1,2211 @@
+/* ==========================================================================
+   Trattoria SOLE (トラットリア ソーレ) - スタイルシート (Style.css)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. デザイン変数（カスタムプロパティ）の定義
+   サイト全体で一貫した色や文字サイズ、余白を管理するための設定です。
+   -------------------------------------------------------------------------- */
+:root {
+  /* メインカラー（指定要件の配色） */
+  --color-wine: #722F37;
+  /* ワインレッド: 気品あるアクセント色 */
+  --color-wine-dark: #541d24;
+  /* 濃いワインレッド: ホバー時や強調用 */
+  --color-wine-light: #8e3f48;
+  /* 明るいワインレッド */
+  --color-beige: #F5E6D3;
+  /* ベージュ: 柔らかく温かみのある背景色 */
+  --color-beige-warm: #EFE2CF;
+  /* 少し深みのあるウォームベージュ */
+  --color-ivory: #FAF6EE;
+  /* アイボリー: 白一色を回避する温もりある基本色 */
+  --color-ivory-light: #FDFBF7;
+  /* 非常に明るいアイボリー（カード背景等） */
+  --color-gold: #C9A96E;
+  /* ゴールド: 特別感・上質感を演出するアクセント色 */
+  --color-gold-light: #e5cd9e;
+  /* 柔らかなゴールド */
+  --color-gold-hover: #b59353;
+  /* ゴールドホバー色 */
+  --color-brown: #3E2723;
+  /* ダークブラウン: 可読性の高い上品なテキスト基本色 */
+  --color-brown-light: #614640;
+  /* 明るめのブラウン: 補足テキスト用 */
+  --color-brown-dark: #2A1713;
+  /* 重厚なダークブラウン */
+  --color-white: #ffffff;
+  --color-error: #b71c1c;
+  /* 入力エラー表示用 */
+  --color-success: #2e7d32;
+  /* 完了表示用 */
+
+  /* フォント指定 */
+  --font-serif-ja: 'Noto Serif JP', "Hiragino Mincho ProN", "Yu Mincho", serif;
+  /* 日本語明朝体 */
+  --font-serif-en: 'Cormorant Garamond', Garamond, 'Times New Roman', serif;
+  /* 欧文・イタリア語用 */
+  --font-sans: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', sans-serif;
+
+  /* 余白・レイアウト用の値 */
+  --site-max-width: 1200px;
+  --header-height: 104px;
+  --header-height-mobile: 72px;
+  --transition-smooth: all 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+  --shadow-card: 0 8px 24px rgba(62, 39, 35, 0.07);
+  --shadow-hover: 0 16px 36px rgba(114, 47, 55, 0.16);
+  --border-gold: 1px solid rgba(201, 169, 110, 0.35);
+  --border-delicate: 1px solid rgba(201, 169, 110, 0.2);
+}
+
+/* --------------------------------------------------------------------------
+   2. リセット CSS ＆ 基本要素設定
+   ブラウザ標準の余白を初期化し、統一された表示にします。
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  /* スムーズスクロール */
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-serif-ja);
+  background-color: var(--color-ivory);
+  /* 白ではなく温かみのあるアイボリーを基調に */
+  color: var(--color-brown);
+  line-height: 1.85;
+  letter-spacing: 0.04em;
+  font-feature-settings: "palt";
+  /* 日本語の自然な改行と禁則処理ルール */
+  line-break: strict;
+  /* 句読点や括弧が行頭・行末に不自然に配置されるのを防ぐ */
+  word-break: normal;
+  /* 単語の途中での無意味な分断（break-all）を防止 */
+  overflow-wrap: break-word;
+  /* 長い英単語による画面突き抜けを防止しつつ自然に折り返す */
+}
+
+/* リンクとリストの初期化 */
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: var(--transition-smooth);
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  background-color: #dfd7cc;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: 1rem;
+  color: inherit;
+  border: none;
+  outline: none;
+  background: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* --------------------------------------------------------------------------
+   3. 共通ユーティリティクラス & 上品な装飾要素
+   -------------------------------------------------------------------------- */
+.container {
+  width: 100%;
+  max-width: var(--site-max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.text-center {
+  text-align: center;
+}
+
+/* PC/スマートフォン切り替え用ユーティリティクラス（自然な改行制御用） */
+.sp-only {
+  display: none !important;
+}
+
+@media screen and (max-width: 768px) {
+  .pc-only {
+    display: none !important;
+  }
+
+  .sp-only {
+    display: inline !important;
+  }
+}
+
+/* セクションの共通見出し */
+.section-header {
+  text-align: center;
+  margin-bottom: 55px;
+  position: relative;
+}
+
+.section-en-title {
+  font-family: var(--font-serif-en);
+  font-size: 1.15rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.section-ja-title {
+  font-size: 2.2rem;
+  font-weight: 600;
+  color: var(--color-wine);
+  letter-spacing: 0.08em;
+  position: relative;
+  display: inline-block;
+  padding-bottom: 18px;
+  text-wrap: balance;
+  /* 見出しが複数行になった際に均等に配分し1文字落ちを防止 */
+  word-break: normal;
+  /* 枠外突き抜けを防止し自然に折り返し */
+  line-break: strict;
+  /* 句読点や促音などの厳格な禁則処理 */
+  overflow-wrap: break-word;
+}
+
+/* 見出し下の上品な装飾ライン（中央に菱形オーナメント） */
+.section-ja-title::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 70px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
+}
+
+.section-divider-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 10px;
+  color: var(--color-gold);
+  font-size: 0.85rem;
+}
+
+.section-divider-ornament::before,
+.section-divider-ornament::after {
+  content: "";
+  display: inline-block;
+  width: 35px;
+  height: 1px;
+  background: var(--color-gold);
+  opacity: 0.6;
+}
+
+.section-lead {
+  margin-top: 16px;
+  color: var(--color-brown-light);
+  font-size: 0.98rem;
+  line-height: 1.95;
+  max-width: 680px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ボタンの共通スタイル */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 38px;
+  border-radius: 40px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  transition: var(--transition-smooth);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+  white-space: nowrap;
+  /* ボタン内のテキストが途中で改行されるのを防止 */
+  flex-shrink: 0;
+}
+
+.btn-primary {
+  background-color: var(--color-wine);
+  color: var(--color-white);
+  border: 1px solid var(--color-wine);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-wine-dark);
+  box-shadow: 0 6px 22px rgba(114, 47, 55, 0.38);
+  transform: translateY(-2px);
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, var(--color-gold), #dfc28d);
+  color: var(--color-brown-dark);
+  border: 1px solid var(--color-gold);
+}
+
+.btn-gold:hover {
+  background: linear-gradient(135deg, #dfc28d, var(--color-gold));
+  box-shadow: 0 6px 20px rgba(201, 169, 110, 0.45);
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--color-wine);
+  border: 1px solid var(--color-wine);
+}
+
+.btn-outline:hover {
+  background: var(--color-wine);
+  color: var(--color-white);
+  transform: translateY(-2px);
+}
+
+.btn-outline-gold {
+  background: transparent;
+  color: var(--color-gold);
+  border: 1px solid var(--color-gold);
+}
+
+.btn-outline-gold:hover {
+  background: var(--color-gold);
+  color: var(--color-brown);
+  transform: translateY(-2px);
+}
+
+/* --------------------------------------------------------------------------
+   4. ヘッダー (Header)
+   中央にロゴ、下部にナビゲーション、予約ボタンを配置
+   -------------------------------------------------------------------------- */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  background-color: rgba(250, 246, 238, 0.95);
+  /* すりガラス風のアイボリー背景 */
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(201, 169, 110, 0.3);
+  transition: var(--transition-smooth);
+}
+
+.site-header.scrolled {
+  box-shadow: 0 6px 22px rgba(62, 39, 35, 0.09);
+  background-color: rgba(250, 246, 238, 0.98);
+}
+
+.header-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 14px 32px 10px;
+  position: relative;
+  max-width: var(--site-max-width);
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* ヘッダー上段エリア（PC表示：中央ロゴ ＆ 右側オンライン予約ボタン） */
+.header-top-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding-bottom: 8px;
+}
+
+/* ロゴエリア（水平中央に配置） */
+.header-logo-area {
+  text-align: center;
+}
+
+.header-logo {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+}
+
+.logo-main {
+  font-family: var(--font-serif-en);
+  font-size: 2.15rem;
+  letter-spacing: 0.18em;
+  font-weight: 700;
+  color: var(--color-wine);
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.logo-main span {
+  color: var(--color-gold);
+}
+
+.logo-sub {
+  font-family: var(--font-serif-en);
+  font-size: 0.78rem;
+  letter-spacing: 0.35em;
+  color: var(--color-brown-light);
+  text-transform: uppercase;
+  margin-top: 3px;
+}
+
+/* ナビゲーション（下部均等配置） */
+.site-nav {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.nav-list {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+}
+
+.nav-item a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4px 8px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--color-brown);
+  position: relative;
+  letter-spacing: 0.06em;
+}
+
+.nav-item a .en {
+  font-family: var(--font-serif-en);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  color: var(--color-gold);
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+.nav-item a::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background-color: var(--color-wine);
+  transition: var(--transition-smooth);
+  transform: translateX(-50%);
+}
+
+.nav-item a:hover::after,
+.nav-item.active a::after {
+  width: 100%;
+}
+
+.nav-item.active a {
+  color: var(--color-wine);
+  font-weight: 600;
+}
+
+/* ヘッダー右上の固定予約ボタン（PC用：上段右側に自然に配置し、中央ロゴやナビと重ならないように設計） */
+.header-reserve-btn {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 10px 22px;
+  font-size: 0.86rem;
+  background: var(--color-wine);
+  color: var(--color-white);
+  border-radius: 30px;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+  border: 1px solid var(--color-wine);
+  box-shadow: 0 4px 12px rgba(114, 47, 55, 0.25);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.header-reserve-btn:hover {
+  background: var(--color-wine-dark);
+  box-shadow: 0 6px 18px rgba(114, 47, 55, 0.4);
+  transform: translateY(-52%);
+}
+
+.header-reserve-btn svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+
+/* モバイル用ハンバーガーメニューボタン */
+.mobile-menu-toggle {
+  display: none;
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  flex-direction: column;
+  justify-content: space-around;
+  z-index: 1001;
+}
+
+.mobile-menu-toggle span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background-color: var(--color-brown);
+  border-radius: 2px;
+  transition: var(--transition-smooth);
+}
+
+.mobile-menu-toggle.active span:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+  background-color: var(--color-wine);
+}
+
+.mobile-menu-toggle.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.mobile-menu-toggle.active span:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+  background-color: var(--color-wine);
+}
+
+/* 画面右下/下部に常時表示される予約フローティングボタン (Floating CTA) */
+.floating-reserve-cta {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  z-index: 990;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(135deg, var(--color-wine), #8a343e);
+  color: var(--color-white);
+  padding: 14px 28px;
+  border-radius: 50px;
+  box-shadow: 0 8px 25px rgba(114, 47, 55, 0.45);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  font-size: 0.95rem;
+  border: 1px solid rgba(201, 169, 110, 0.6);
+  transition: var(--transition-smooth);
+  cursor: pointer;
+  animation: floatPulse 3s infinite ease-in-out;
+}
+
+.floating-reserve-cta:hover {
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: 0 12px 30px rgba(114, 47, 55, 0.6);
+  background: linear-gradient(135deg, #5c232a, var(--color-wine));
+}
+
+.floating-reserve-cta svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+@keyframes floatPulse {
+
+  0%,
+  100% {
+    transform: translateY(0);
+    box-shadow: 0 8px 25px rgba(114, 47, 55, 0.45);
+  }
+
+  50% {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px rgba(114, 47, 55, 0.6);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   5. メインビジュアル / ヒーローセクション (Hero Section)
+   画面全体の統一コンテナ、高画質背景、オーバーレイ、洗練されたタイポグラフィ
+   -------------------------------------------------------------------------- */
+.hero-section {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: var(--header-height);
+  padding-bottom: 90px;
+  background-color: var(--color-brown-dark);
+  overflow: hidden;
+}
+
+/* メインビジュアル背景画像エリア（全画面カバー・美しく上品な店内風景） */
+.hero-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hero-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 38%;
+  display: block;
+  filter: brightness(0.82);
+  transform: scale(1.02);
+  transition: transform 10s ease-out;
+}
+
+/* 上品なグラデーションオーバーレイ（文字の可読性を高め、ゴールドやボルドーと調和） */
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg,
+      rgba(26, 13, 10, 0.48) 0%,
+      rgba(42, 23, 19, 0.7) 60%,
+      rgba(30, 15, 12, 0.88) 100%),
+    radial-gradient(circle at 35% 45%,
+      rgba(0, 0, 0, 0.15) 0%,
+      rgba(15, 8, 6, 0.65) 100%);
+}
+
+/* ヒーローコンテンツのコンテナ（他セクションと左右の余白基準を完全に一致） */
+.hero-container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding-top: 30px;
+  padding-bottom: 30px;
+}
+
+/* 説明文エリア（画面左端への密着を防ぎ、読みやすい最大幅と行長を確保） */
+.hero-content {
+  max-width: 720px;
+  color: var(--color-white);
+}
+
+/* サブキャッチコピー */
+.hero-sub-catch {
+  display: inline-block;
+  font-family: var(--font-serif-en);
+  font-size: 0.95rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--color-gold-light);
+  margin-bottom: 18px;
+  font-weight: 600;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+/* メインキャッチコピー（高級感あふれる明朝体、流麗なタイポグラフィ） */
+.hero-main-catch {
+  font-size: clamp(2.3rem, 5vw, 3.7rem);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0.12em;
+  color: #FFFFFF;
+  margin-bottom: 24px;
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.65);
+}
+
+/* メイン説明文（読みやすい行間と文字色、自然な改行） */
+.hero-desc {
+  font-size: clamp(0.95rem, 1.25vw, 1.05rem);
+  line-height: 2.15;
+  color: #FAF6EE;
+  margin-bottom: 38px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+  font-weight: 400;
+  max-width: 650px;
+}
+
+/* CTAボタングループ（横並び配置、均等なサイズ感とゴールド配色） */
+.hero-cta-group {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.hero-cta-group .btn {
+  min-width: 200px;
+  height: 54px;
+  padding: 0 34px;
+  font-size: 0.96rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* スクロール誘導インジケーター（画面中央下部に配置し左端寄りを解消） */
+.hero-scroll-indicator {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-gold-light);
+  font-family: var(--font-serif-en);
+  font-size: 0.72rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.hero-scroll-indicator .scroll-line {
+  width: 1px;
+  height: 44px;
+  background: rgba(201, 169, 110, 0.35);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-scroll-indicator .scroll-line::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, var(--color-gold), transparent);
+  animation: scrollLineAnim 2.2s infinite cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+@keyframes scrollLineAnim {
+  0% {
+    transform: translateY(-100%);
+  }
+
+  50%,
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   6. シェフのこだわりセクション (Chef Section)
+   -------------------------------------------------------------------------- */
+.chef-section {
+  padding: 110px 0;
+  background-color: var(--color-ivory);
+  position: relative;
+}
+
+.chef-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 64px;
+  align-items: center;
+}
+
+.chef-photo-wrapper {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 16px 40px rgba(62, 39, 35, 0.12);
+  border: 1px solid rgba(201, 169, 110, 0.3);
+}
+
+.chef-photo-wrapper img {
+  width: 100%;
+  height: 520px;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.chef-badge {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-gold), #dfc28d);
+  color: var(--color-brown-dark);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  border: 2px solid var(--color-white);
+}
+
+.chef-badge-year {
+  font-family: var(--font-serif-en);
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.chef-badge-text {
+  font-family: var(--font-serif-en);
+  font-size: 0.62rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+.chef-title-tag {
+  font-family: var(--font-serif-en);
+  font-size: 0.92rem;
+  letter-spacing: 0.28em;
+  color: var(--color-gold);
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.chef-name {
+  font-size: 2.2rem;
+  font-weight: 600;
+  color: var(--color-wine);
+  letter-spacing: 0.12em;
+  margin-bottom: 4px;
+  text-wrap: balance;
+  /* 名前が途中で分断されるのを防止 */
+  word-break: normal;
+}
+
+.chef-name-en {
+  font-family: var(--font-serif-en);
+  font-size: 0.95rem;
+  letter-spacing: 0.2em;
+  color: var(--color-brown-light);
+  display: block;
+  margin-bottom: 24px;
+  hyphens: none;
+  word-break: normal;
+}
+
+.chef-story p {
+  margin-bottom: 18px;
+  line-height: 2.05;
+  font-size: 0.98rem;
+  color: var(--color-brown);
+  text-wrap: pretty;
+  /* 最後の1文字落ちを防止 */
+}
+
+.chef-signature {
+  font-family: var(--font-serif-en);
+  font-size: 1.85rem;
+  font-style: italic;
+  color: var(--color-gold);
+  margin-top: 26px;
+  text-align: right;
+  letter-spacing: 0.08em;
+}
+
+/* --------------------------------------------------------------------------
+   7. 季節のおすすめ料理セクション (Seasonal Recommendations)
+   -------------------------------------------------------------------------- */
+.seasonal-section {
+  padding: 110px 0;
+  background-color: var(--color-beige);
+  position: relative;
+}
+
+.seasonal-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+.seasonal-card {
+  background: var(--color-ivory-light);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  border: 1px solid rgba(201, 169, 110, 0.28);
+  display: flex;
+  flex-direction: column;
+  transition: var(--transition-smooth);
+}
+
+.seasonal-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--color-gold);
+}
+
+.seasonal-img-wrap {
+  position: relative;
+  height: 260px;
+  overflow: hidden;
+}
+
+.seasonal-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+/* ティラミス写真：縦長構図で被写体（お皿・フォーク）が下寄りのため、適切なフォーカスを設定 */
+.seasonal-img-wrap img[alt*="ティラミス"] {
+  object-position: center 80%;
+}
+
+.seasonal-card:hover .seasonal-img-wrap img {
+  transform: scale(1.06);
+}
+
+.seasonal-tag {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background: rgba(114, 47, 55, 0.92);
+  color: var(--color-white);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-weight: 600;
+  backdrop-filter: blur(4px);
+  z-index: 2;
+}
+
+.seasonal-body {
+  padding: 26px 24px 28px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.seasonal-item-title {
+  font-size: 1.18rem;
+  font-weight: 600;
+  color: var(--color-wine);
+  margin-bottom: 4px;
+  line-height: 1.42;
+  letter-spacing: 0.03em;
+  text-wrap: balance;
+  /* 複数行になる場合の均等・自然な折り返し */
+  word-break: normal;
+  /* 日本語の不自然な単語分断や突き抜けを防止 */
+  overflow-wrap: break-word;
+  line-break: strict;
+  /* 句読点や促音などの美しい禁則処理 */
+}
+
+.seasonal-item-it {
+  font-family: var(--font-serif-en);
+  font-size: 0.88rem;
+  color: var(--color-gold);
+  letter-spacing: 0.06em;
+  line-height: 1.4;
+  margin-bottom: 12px;
+  hyphens: none;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+.seasonal-item-desc {
+  font-size: 0.92rem;
+  line-height: 1.85;
+  color: var(--color-brown);
+  margin-bottom: 20px;
+  flex-grow: 1;
+  text-wrap: pretty;
+  /* 段落末尾の1文字落ちを自動防止 */
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+.seasonal-item-price {
+  font-family: var(--font-serif-en);
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--color-brown-dark);
+  border-top: 1px dashed rgba(201, 169, 110, 0.35);
+  padding-top: 14px;
+  margin-top: auto;
+  /* 説明文の長さに関わらず下端に均等整列 */
+  white-space: nowrap;
+  /* 金額・通貨記号・税込の不自然な改行を防止 */
+  font-variant-numeric: tabular-nums;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+/* --------------------------------------------------------------------------
+   8. コースのご案内セクション (Course Menu)
+   -------------------------------------------------------------------------- */
+.course-section {
+  padding: 110px 0;
+  background-color: var(--color-ivory);
+  position: relative;
+}
+
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  align-items: stretch;
+}
+
+.course-card {
+  background: var(--color-ivory-light);
+  border: 1px solid rgba(201, 169, 110, 0.35);
+  border-radius: 12px;
+  padding: 44px 30px 36px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  position: relative;
+  transition: var(--transition-smooth);
+}
+
+.course-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-hover);
+}
+
+.course-card.highlight {
+  border: 2px solid var(--color-gold);
+  background: linear-gradient(180deg, #FFFFFF 0%, #FDFBF7 100%);
+  box-shadow: 0 14px 38px rgba(114, 47, 55, 0.12);
+  transform: translateY(-8px);
+}
+
+.course-card.highlight:hover {
+  transform: translateY(-12px);
+}
+
+.course-badge {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, var(--color-gold), #dfc28d);
+  color: var(--color-brown-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  padding: 5px 20px;
+  border-radius: 20px;
+  box-shadow: 0 4px 12px rgba(201, 169, 110, 0.4);
+  white-space: nowrap;
+}
+
+.course-en-name {
+  font-family: var(--font-serif-en);
+  font-size: 0.95rem;
+  letter-spacing: 0.25em;
+  color: var(--color-gold);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.course-title {
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--color-brown-dark);
+  margin-bottom: 16px;
+  line-height: 1.35;
+  letter-spacing: 0.04em;
+  text-wrap: balance;
+  word-break: normal;
+  line-break: strict;
+}
+
+.course-price {
+  font-family: var(--font-serif-en);
+  font-size: 2.3rem;
+  font-weight: 700;
+  color: var(--color-wine);
+  margin-bottom: 26px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(201, 169, 110, 0.25);
+  white-space: nowrap;
+  /* 金額の不自然な折り返しを防止 */
+  font-variant-numeric: tabular-nums;
+}
+
+.course-price span {
+  font-size: 0.85rem;
+  font-weight: normal;
+  color: var(--color-brown-light);
+}
+
+.course-features {
+  text-align: left;
+  margin-bottom: 32px;
+  flex-grow: 1;
+}
+
+.course-features li {
+  font-size: 0.92rem;
+  line-height: 1.85;
+  margin-bottom: 10px;
+  padding-left: 22px;
+  position: relative;
+  color: var(--color-brown);
+}
+
+.course-features li::before {
+  content: "❖";
+  position: absolute;
+  left: 0;
+  color: var(--color-gold);
+  font-size: 0.75rem;
+  top: 0;
+}
+
+/* --------------------------------------------------------------------------
+   9. お客様の声セクション (Guest Voice / Reviews)
+   -------------------------------------------------------------------------- */
+.reviews-section {
+  padding: 110px 0;
+  background: linear-gradient(145deg, #241411 0%, #351C17 50%, #1e0f0c 100%);
+  color: #FAF6EE;
+  position: relative;
+}
+
+.reviews-section .section-ja-title {
+  color: #FFFFFF;
+}
+
+.reviews-section .section-lead {
+  color: #d6c8b9;
+}
+
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.review-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(201, 169, 110, 0.3);
+  border-radius: 10px;
+  padding: 34px 26px;
+  backdrop-filter: blur(8px);
+  display: flex;
+  flex-direction: column;
+  transition: var(--transition-smooth);
+}
+
+.review-card:hover {
+  border-color: var(--color-gold);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+}
+
+.review-stars {
+  color: var(--color-gold);
+  font-size: 1.05rem;
+  letter-spacing: 0.25em;
+  margin-bottom: 16px;
+}
+
+.review-text {
+  font-size: 0.93rem;
+  line-height: 1.95;
+  color: #ede2d3;
+  margin-bottom: 22px;
+  flex-grow: 1;
+}
+
+.review-author {
+  border-top: 1px solid rgba(201, 169, 110, 0.2);
+  padding-top: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+}
+
+.author-info {
+  color: var(--color-gold-light);
+  font-weight: 600;
+}
+
+.author-scene {
+  color: #c9bbae;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 3px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+}
+
+/* --------------------------------------------------------------------------
+   10. Instagramセクション (Instagram Feed)
+   -------------------------------------------------------------------------- */
+.insta-section {
+  padding: 100px 0;
+  background-color: var(--color-ivory);
+  text-align: center;
+}
+
+.insta-account {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-serif-en);
+  font-size: 1.15rem;
+  color: var(--color-wine);
+  margin-bottom: 36px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  transition: var(--transition-smooth);
+}
+
+.insta-account:hover {
+  color: var(--color-gold);
+  transform: translateY(-2px);
+}
+
+.insta-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+  margin-bottom: 42px;
+}
+
+.insta-item {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  border: 1px solid rgba(201, 169, 110, 0.25);
+}
+
+.insta-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.insta-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(42, 23, 19, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  color: #FFFFFF;
+  font-size: 0.95rem;
+  font-weight: 600;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.insta-item:hover img {
+  transform: scale(1.08);
+}
+
+.insta-item:hover .insta-overlay {
+  opacity: 1;
+}
+
+/* --------------------------------------------------------------------------
+   11. 下層ページ共通 ヒーローバナー
+   -------------------------------------------------------------------------- */
+.page-hero {
+  position: relative;
+  height: 380px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--color-white);
+  padding-top: var(--header-height);
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  overflow: hidden;
+}
+
+.page-hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg,
+      rgba(26, 13, 10, 0.58) 0%,
+      rgba(42, 23, 19, 0.74) 50%,
+      rgba(26, 13, 10, 0.86) 100%);
+  z-index: 1;
+}
+
+.page-hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 0 20px;
+}
+
+.page-hero-en {
+  font-family: var(--font-serif-en);
+  font-size: 1.4rem;
+  letter-spacing: 0.35em;
+  color: var(--color-gold);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.page-hero-title {
+  font-size: 2.8rem;
+  letter-spacing: 0.15em;
+  font-weight: 600;
+  margin-bottom: 12px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.page-hero-sub {
+  font-size: 1.05rem;
+  color: #f1e6d7;
+  letter-spacing: 0.08em;
+  font-weight: 300;
+}
+
+/* パンくずリスト (Breadcrumbs) */
+.breadcrumbs {
+  background-color: var(--color-beige);
+  padding: 12px 0;
+  border-top: 1px solid rgba(201, 169, 110, 0.35);
+  /* メインビジュアルとの上質な境界線 */
+  border-bottom: 1px solid rgba(201, 169, 110, 0.25);
+  font-size: 0.85rem;
+}
+
+.breadcrumbs ol {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.breadcrumbs li:not(:last-child)::after {
+  content: "›";
+  margin-left: 10px;
+  color: var(--color-gold);
+}
+
+.breadcrumbs a:hover {
+  color: var(--color-wine);
+  text-decoration: underline;
+}
+
+.breadcrumbs [aria-current="page"] {
+  color: var(--color-wine);
+  font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   6. フッター (Footer)
+   -------------------------------------------------------------------------- */
+.site-footer {
+  background-color: var(--color-brown-dark);
+  color: #e5ded5;
+  padding: 70px 0 25px;
+  position: relative;
+  border-top: 3px solid var(--color-gold);
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 50px;
+}
+
+.footer-brand .footer-logo {
+  font-family: var(--font-serif-en);
+  font-size: 2.2rem;
+  letter-spacing: 0.15em;
+  color: var(--color-white);
+  font-weight: 700;
+  margin-bottom: 8px;
+  display: inline-block;
+}
+
+.footer-brand .footer-logo span {
+  color: var(--color-gold);
+}
+
+.footer-concept {
+  font-size: 0.92rem;
+  line-height: 1.85;
+  color: #cfc2b5;
+  margin-bottom: 20px;
+}
+
+.footer-address-info p {
+  font-size: 0.9rem;
+  line-height: 1.8;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.footer-tel {
+  font-size: 1.25rem !important;
+  color: var(--color-gold) !important;
+  font-weight: 700;
+  font-family: var(--font-serif-en);
+  letter-spacing: 0.08em;
+  margin: 10px 0;
+}
+
+.footer-heading {
+  font-family: var(--font-serif-en);
+  color: var(--color-gold);
+  font-size: 1.25rem;
+  letter-spacing: 0.15em;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+  border-bottom: 1px solid rgba(201, 169, 110, 0.3);
+  padding-bottom: 8px;
+}
+
+.footer-links li {
+  margin-bottom: 12px;
+}
+
+.footer-links a {
+  font-size: 0.9rem;
+  color: #dfd5c9;
+  display: inline-flex;
+  align-items: center;
+  transition: var(--transition-smooth);
+}
+
+.footer-links a::before {
+  content: "—";
+  margin-right: 8px;
+  color: var(--color-gold);
+  font-size: 0.8rem;
+}
+
+.footer-links a:hover {
+  color: var(--color-gold);
+  transform: translateX(4px);
+}
+
+.footer-hours-table {
+  width: 100%;
+  font-size: 0.88rem;
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+.footer-hours-table dt {
+  font-weight: 600;
+  color: var(--color-gold);
+  margin-top: 6px;
+}
+
+.footer-hours-table dd {
+  color: #dfd5c9;
+}
+
+.footer-sns {
+  display: flex;
+  gap: 14px;
+  margin-top: 15px;
+}
+
+.sns-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(201, 169, 110, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-gold);
+  transition: var(--transition-smooth);
+}
+
+.sns-btn:hover {
+  background: var(--color-gold);
+  color: var(--color-brown);
+  transform: translateY(-3px);
+  box-shadow: 0 4px 12px rgba(201, 169, 110, 0.3);
+}
+
+.sns-btn svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 25px;
+  text-align: center;
+  font-size: 0.82rem;
+  color: #a89a8c;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer-bottom p {
+  letter-spacing: 0.08em;
+}
+
+/* --------------------------------------------------------------------------
+   7. アニメーション
+   -------------------------------------------------------------------------- */
+.fade-in-up {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.fade-in-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* --------------------------------------------------------------------------
+   14. レスポンシブ対応 (Responsive Design)
+   PC (1440px/1280px) からタブレット (768px)、スマートフォン (390px) まで
+   要素の重なりや横スクロールを根本から防止し、優雅な表示を維持します。
+   -------------------------------------------------------------------------- */
+
+/* 中型デスクトップ & 小型ノートPC (1025px 〜 1280px) */
+@media screen and (max-width: 1280px) {
+  .header-inner {
+    padding: 14px 28px 10px;
+  }
+
+  .nav-list {
+    gap: 32px;
+  }
+
+  .chef-grid {
+    gap: 48px;
+  }
+
+  .seasonal-grid,
+  .course-grid {
+    gap: 24px;
+  }
+}
+
+/* タブレット横向き & 小型ノートPC (769px 〜 1024px) */
+@media screen and (max-width: 1024px) {
+  :root {
+    --header-height: 98px;
+  }
+
+  .nav-list {
+    gap: 24px;
+  }
+
+  .nav-item a {
+    font-size: 0.82rem;
+  }
+
+  .header-reserve-btn {
+    padding: 8px 16px;
+    font-size: 0.8rem;
+  }
+
+  .chef-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 36px;
+  }
+
+  .chef-photo-wrapper img {
+    height: 440px;
+  }
+
+  .seasonal-grid,
+  .course-grid,
+  .reviews-grid {
+    gap: 20px;
+  }
+
+  .course-card {
+    padding: 36px 20px 28px;
+  }
+
+  .footer-top {
+    grid-template-columns: 1.2fr 1fr 1fr;
+    gap: 28px;
+  }
+}
+
+/* タブレット縦向き & スマートフォン全般 (768px以下) */
+@media screen and (max-width: 768px) {
+  :root {
+    --header-height: var(--header-height-mobile);
+  }
+
+  .site-header {
+    height: var(--header-height-mobile);
+  }
+
+  /* ヘッダー内部：3カラムGridで左（メニュー）、中央（ロゴ）、右（バランサー）の独立領域を確保 */
+  .header-inner {
+    display: grid;
+    grid-template-columns: 48px 1fr 48px;
+    align-items: center;
+    height: 100%;
+    padding: 0 16px;
+    position: relative;
+  }
+
+  /* モバイル用ハンバーガーメニュー：絶対配置を解除し、独立した左カラムに配置 */
+  .mobile-menu-toggle {
+    display: flex;
+    position: static;
+    transform: none;
+    grid-column: 1;
+    justify-self: start;
+    width: 44px;
+    height: 44px;
+    padding: 10px 8px;
+    margin-left: 0;
+  }
+
+  /* 上段エリア：Grid中央カラムで完全中央寄せ */
+  .header-top-row {
+    grid-column: 2;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-bottom: 0;
+  }
+
+  .header-logo-area {
+    padding-bottom: 0;
+    text-align: center;
+    max-width: 100%;
+  }
+
+  .header-logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 100%;
+  }
+
+  /* ブランドロゴ：スマホ画面でもメニューと重ならず品格を保つサイズ調整 */
+  .logo-main {
+    font-size: 1.35rem;
+    letter-spacing: 0.12em;
+    white-space: nowrap;
+  }
+
+  /* サブキャッチ：スマホ幅に収まり改行や突き抜けを防ぐ */
+  .logo-sub {
+    font-size: 0.58rem;
+    letter-spacing: 0.16em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+
+  /* ヘッダー右上の予約ボタンは非表示にし、右側カラムをバランサー（余白）として機能させる */
+  .header-reserve-btn {
+    display: none;
+  }
+
+  /* モバイル用フルスクリーンナビゲーション */
+  .site-nav {
+    position: fixed;
+    top: var(--header-height-mobile);
+    left: 0;
+    width: 100%;
+    height: calc(100vh - var(--header-height-mobile));
+    background: rgba(250, 246, 238, 0.98);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    padding: 40px 24px;
+    overflow-y: auto;
+    transform: translateX(-100%);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.12);
+  }
+
+  .site-nav.open {
+    transform: translateX(0);
+  }
+
+  .nav-list {
+    flex-direction: column;
+    gap: 22px;
+    align-items: flex-start;
+  }
+
+  .nav-item {
+    width: 100%;
+    border-bottom: 1px solid rgba(201, 169, 110, 0.22);
+    padding-bottom: 12px;
+  }
+
+  .nav-item a {
+    align-items: flex-start;
+    font-size: 1.15rem;
+  }
+
+  .nav-item a .en {
+    font-size: 0.78rem;
+  }
+
+  .nav-item a::after {
+    display: none;
+  }
+
+  /* ヒーローセクションのモバイル最適化 */
+  .hero-section {
+    min-height: 85vh;
+    padding-top: calc(var(--header-height-mobile) + 28px);
+    padding-bottom: 70px;
+    display: flex;
+    align-items: center;
+  }
+
+  /* SP縦長画面に合わせて、店内の温かい円卓と上品なパーテーションが美しく見える位置に調整 */
+  .hero-bg-img {
+    object-position: 45% 65%;
+  }
+
+  .hero-container {
+    padding-top: 10px;
+    padding-bottom: 15px;
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  /* テキストエリア：背景の店内写真の美しさを透かしつつ、文字の視認性を劇的に向上させる上質なすりガラス風パネル */
+  .hero-content {
+    background: rgba(26, 13, 10, 0.45);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    padding: 24px 20px;
+    border-radius: 12px;
+    border: 1px solid rgba(201, 169, 110, 0.28);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  }
+
+  /* サブキャッチ：スマホ画面で1行にすっきり収まる文字サイズと字間に調整 */
+  .hero-sub-catch {
+    font-size: 0.76rem;
+    letter-spacing: 0.16em;
+    margin-bottom: 12px;
+    white-space: nowrap;
+    display: inline-block;
+  }
+
+  /* メインキャッチ：画面端に寄りすぎず、行間と文字間を心地よく調整 */
+  .hero-main-catch {
+    font-size: 1.85rem;
+    line-height: 1.38;
+    letter-spacing: 0.08em;
+    margin-bottom: 16px;
+    text-shadow: 0 3px 12px rgba(0, 0, 0, 0.8);
+  }
+
+  /* 説明文：読みやすい行間と文字サイズ */
+  .hero-desc {
+    font-size: 0.88rem;
+    line-height: 1.85;
+    margin-bottom: 24px;
+    color: #FAF6EE;
+  }
+
+  /* CTAボタンを縦並びにしてタップしやすい最適な幅と高さを確保 */
+  .hero-cta-group {
+    flex-direction: column;
+    width: 100%;
+    gap: 12px;
+  }
+
+  .hero-cta-group .btn {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    height: 48px;
+    font-size: 0.92rem;
+  }
+
+  .hero-scroll-indicator {
+    bottom: 16px;
+  }
+
+  .hero-scroll-indicator .scroll-line {
+    height: 32px;
+  }
+
+  /* シェフセクション（縦並び1カラム） */
+  .chef-section {
+    padding: 80px 0;
+  }
+
+  .chef-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  /* シェフ写真（SP表示）：固定高さを廃止し、ポートレート黄金比(4:5)で顔から上半身全体を美しく収める */
+  .chef-photo-wrapper {
+    max-width: 380px;
+    margin: 0 auto;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .chef-photo-wrapper img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: center 15%;
+    /* シェフの穏やかな表情が中央上部に綺麗に収まるように調整 */
+  }
+
+  .chef-badge {
+    width: 76px;
+    height: 76px;
+    bottom: 14px;
+    right: 14px;
+  }
+
+  .chef-badge-year {
+    font-size: 1.35rem;
+  }
+
+  .chef-name {
+    font-size: 1.85rem;
+  }
+
+  /* 季節のおすすめ料理セクション（1カラム縦並び） */
+  .seasonal-section {
+    padding: 80px 0;
+  }
+
+  .seasonal-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  /* 料理写真：上下の過度な切り落としを防ぎ、お皿全体の盛り付けを見せるため4:3比率を採用 */
+  .seasonal-img-wrap {
+    height: auto;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+  }
+
+  .seasonal-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+    /* 料理の中央にフォーカス */
+  }
+
+  /* ティラミス：被写体がお皿ごと下半分に集中しているため、object-positionを下寄りに指定してお皿全体を表示 */
+  .seasonal-img-wrap img[alt*="ティラミス"] {
+    object-position: center 80% !important;
+  }
+
+  /* 季節のおすすめ料理カード：SP表示で十分なテキスト表示幅を確保 */
+  .seasonal-body {
+    padding: 20px 18px 22px;
+  }
+
+  .seasonal-item-title {
+    font-size: 1.14rem;
+    line-height: 1.4;
+  }
+
+  .seasonal-item-it {
+    font-size: 0.82rem;
+    margin-bottom: 10px;
+  }
+
+  .seasonal-item-desc {
+    font-size: 0.88rem;
+    line-height: 1.78;
+    margin-bottom: 16px;
+  }
+
+  .seasonal-item-price {
+    font-size: 1.45rem;
+    padding-top: 12px;
+  }
+
+  /* コースのご案内セクション（1カラム縦並び） */
+  .course-section {
+    padding: 80px 0;
+  }
+
+  .course-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  .course-card.highlight {
+    transform: none;
+  }
+
+  .course-card.highlight:hover {
+    transform: none;
+  }
+
+  /* お客様の声セクション（1カラム縦並び） */
+  .reviews-section {
+    padding: 80px 0;
+  }
+
+  .reviews-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  /* Instagramセクション（2カラム×2行） */
+  .insta-section {
+    padding: 80px 0;
+  }
+
+  .insta-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+
+  /* Instagram画像：SP表示でも被写体を中心に据えて見切れを防止 */
+  .insta-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+  }
+
+  /* フッター */
+  .footer-top {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  /* 画面右下固定予約ボタン（画面の操作を妨げない自然なサイズ・余白に調整） */
+  .floating-reserve-cta {
+    bottom: 20px;
+    right: 20px;
+    left: auto;
+    padding: 12px 22px;
+    font-size: 0.88rem;
+    box-shadow: 0 6px 20px rgba(114, 47, 55, 0.45);
+  }
+
+  .floating-reserve-cta svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .section-ja-title {
+    font-size: 1.8rem;
+  }
+
+  /* 下層ページメインビジュアル：固定高さを解除し、ヘッダーに隠れず文字がすべて自然に読める最適な高さに調整 */
+  .page-hero {
+    height: auto;
+    min-height: 280px;
+    padding-top: calc(var(--header-height-mobile) + 26px);
+    padding-bottom: 28px;
+    background-position: center 35%;
+    overflow: visible;
+    /* タイトルや説明文がパンくずリストに隠れるのを完全防止 */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .page-hero-content {
+    padding: 0 16px;
+    width: 100%;
+  }
+
+  .page-hero-en {
+    font-size: clamp(0.72rem, 3.2vw, 0.85rem);
+    letter-spacing: 0.18em;
+    margin-bottom: 6px;
+    white-space: nowrap;
+    display: inline-block;
+  }
+
+  .page-hero-title {
+    font-size: clamp(1.6rem, 6vw, 1.85rem);
+    letter-spacing: 0.08em;
+    line-height: 1.35;
+    margin-bottom: 10px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+    white-space: nowrap;
+  }
+
+  .page-hero-sub {
+    font-size: clamp(0.8rem, 3vw, 0.88rem);
+    line-height: 1.65;
+    letter-spacing: 0.04em;
+    max-width: 330px;
+    margin: 0 auto;
+    text-wrap: balance;
+    color: #FAF6EE;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+  }
+
+  /* パンくずリスト：SP表示での上品で独立したナビゲーション */
+  .breadcrumbs {
+    padding: 10px 0;
+    font-size: 0.8rem;
+  }
+
+  .breadcrumbs ol {
+    gap: 8px;
+  }
+
+  .breadcrumbs li:not(:last-child)::after {
+    margin-left: 8px;
+  }
+}
+
+/* 小型スマートフォン対応 (480px以下・iPhone 16 / SE等) */
+@media screen and (max-width: 480px) {
+
+  /* ロゴの微調整：小型画面でもメニューとの余白を十分に確保 */
+  .logo-main {
+    font-size: 1.22rem;
+    letter-spacing: 0.1em;
+  }
+
+  .logo-sub {
+    font-size: 0.52rem;
+    letter-spacing: 0.12em;
+  }
+
+  /* 下層ページメインビジュアル：小型画面でも文字がパンくずリストに被らない最適なバランス */
+  .page-hero {
+    height: auto;
+    min-height: 250px;
+    padding-top: calc(var(--header-height-mobile) + 20px);
+    padding-bottom: 24px;
+  }
+
+  .page-hero-en {
+    font-size: 0.78rem;
+    letter-spacing: 0.16em;
+  }
+
+  .page-hero-title {
+    font-size: 1.62rem;
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+  }
+
+  .page-hero-sub {
+    font-size: 0.82rem;
+    line-height: 1.62;
+    max-width: 310px;
+  }
+
+  .breadcrumbs {
+    padding: 8px 0;
+    font-size: 0.76rem;
+  }
+
+  /* シェフ写真：小型端末での適切な幅制限 */
+  .chef-photo-wrapper {
+    max-width: 300px;
+  }
+
+  .container {
+    padding: 0 16px;
+  }
+
+  .hero-container {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .hero-content {
+    padding: 22px 16px;
+  }
+
+  .hero-main-catch {
+    font-size: 1.65rem;
+    line-height: 1.4;
+    letter-spacing: 0.06em;
+  }
+
+  .hero-sub-catch {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+  }
+
+  .hero-desc {
+    font-size: 0.86rem;
+    line-height: 1.85;
+    margin-bottom: 22px;
+  }
+
+  .hero-cta-group .btn {
+    max-width: 100%;
+    padding: 0 16px;
+    font-size: 0.9rem;
+    height: 46px;
+  }
+
+  .section-ja-title {
+    font-size: 1.55rem;
+    padding-bottom: 14px;
+  }
+
+  .section-lead {
+    font-size: 0.9rem;
+    line-height: 1.85;
+  }
+
+  .chef-name {
+    font-size: 1.65rem;
+  }
+
+  .chef-story p {
+    font-size: 0.92rem;
+  }
+
+  .course-card {
+    padding: 36px 18px 28px;
+  }
+
+  .course-title {
+    font-size: 1.4rem;
+  }
+
+  .course-price {
+    font-size: 2rem;
+  }
+
+  .floating-reserve-cta {
+    bottom: 16px;
+    right: 16px;
+    padding: 11px 18px;
+    font-size: 0.84rem;
+    gap: 7px;
+  }
+
+  .floating-reserve-cta span {
+    letter-spacing: 0.05em;
+  }
+}
+
+/* 極小スマートフォン対応 (360px以下) */
+@media screen and (max-width: 360px) {
+  .header-inner {
+    grid-template-columns: 40px 1fr 40px;
+    padding: 0 8px;
+  }
+
+  .logo-main {
+    font-size: 1.1rem;
+    letter-spacing: 0.08em;
+  }
+
+  .logo-sub {
+    font-size: 0.48rem;
+    letter-spacing: 0.08em;
+  }
+
+  .hero-sub-catch {
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+  }
+
+  .hero-main-catch {
+    font-size: 1.45rem;
+  }
+
+  /* 下層ページメインビジュアル：極小画面用サイズ */
+  .page-hero-en {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+  }
+
+  .page-hero-title {
+    font-size: 1.45rem;
+    letter-spacing: 0.06em;
+  }
+
+  .page-hero-sub {
+    font-size: 0.78rem;
+    max-width: 270px;
+  }
+}

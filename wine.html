@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>厳選イタリアワイン | Trattoria SOLE（トラットリア ソーレ）代々木上原</title>
+  <meta name="description" content="Trattoria SOLEのワインページ。「一皿から広がる、イタリアの豊かな時間。」ソムリエが厳選したイタリア各地の赤・白・泡ワインと、料理との至高のマリアージュ・ペアリングをご提案します。">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Serif+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- スタイルシート -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+  <!-- ========================================================================
+       ヘッダー (Site Header)
+       ======================================================================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="メニューを開閉する" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <!-- ヘッダー上段エリア（PC表示：中央ロゴ ＆ 右側オンライン予約ボタン） -->
+      <div class="header-top-row">
+        <!-- 中央配置のブランドロゴ -->
+        <div class="header-logo-area">
+          <a href="index.html" class="header-logo">
+            <span class="logo-main">Trattoria <span>SOLE</span></span>
+            <span class="logo-sub">Cucina Italiana dal 2011 • Yoyogi-Uehara</span>
+          </a>
+        </div>
+
+        <!-- ヘッダー右側のオンライン予約ボタン（PC表示：重なりを防ぐ独立配置） -->
+        <a href="reservation.html" class="header-reserve-btn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"/></svg>
+          オンライン予約
+        </a>
+      </div>
+
+      <nav class="site-nav" id="siteNav" aria-label="メインナビゲーション">
+        <ul class="nav-list">
+          <li class="nav-item">
+            <a href="index.html">
+              <span class="en">Home</span>
+              <span class="ja">トップ</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="menu.html">
+              <span class="en">Menu</span>
+              <span class="ja">お料理</span>
+            </a>
+          </li>
+          <li class="nav-item active">
+            <a href="wine.html">
+              <span class="en">Wine</span>
+              <span class="ja">ワイン</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="reservation.html">
+              <span class="en">Reservation</span>
+              <span class="ja">ご予約</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       メインコンテンツ
+       ======================================================================== -->
+  <main>
+
+    <!-- ヒーローバナー -->
+    <section class="page-hero" style="background-image: url('https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=1920&q=80');">
+      <div class="page-hero-content">
+        <span class="page-hero-en">Italian Wine Collection</span>
+        <h1 class="page-hero-title">厳選イタリアワイン</h1>
+        <p class="page-hero-sub">北から南まで、土着品種の個性と造り手の魂が宿る至福の1杯</p>
+      </div>
+    </section>
+
+    <!-- パンくずリスト -->
+    <nav class="breadcrumbs" aria-label="パンくずリスト">
+      <div class="container">
+        <ol>
+          <li><a href="index.html">ホーム</a></li>
+          <li aria-current="page">ワイン</li>
+        </ol>
+      </div>
+    </nav>
+
+    <!-- ワインセクション全体 -->
+    <div class="wine-page-section">
+      <div class="container">
+
+        <!-- 1. ソムリエ紹介ブロック -->
+        <section class="sommelier-block fade-in-up" id="sommelier">
+          <div class="sommelier-img-wrap">
+            <img src="https://images.unsplash.com/photo-1516715094483-75da7dee9758?auto=format&fit=crop&w=800&q=80" alt="エグゼクティブ・ソムリエ 神保 圭吾" loading="lazy">
+          </div>
+          <div class="sommelier-text">
+            <span class="sommelier-role">Executive Sommelier</span>
+            <h2 class="sommelier-name">神保 圭吾 <small style="font-size:1.1rem; color:var(--color-brown-light); font-weight:normal;">/ Keigo Jimbo</small></h2>
+            <blockquote class="sommelier-quote">
+              「ワインは、料理と出会って初めて完成する“食卓の息吹”です。」
+            </blockquote>
+            <p class="sommelier-desc">
+              イタリア全20州を巡り、歴史ある名門から家族経営の小さな自然派ワイナリーまで足を運んで自ら買い付けています。<br>
+              日々のディナーに寄り添う軽やかな土着品種から、記念日を華やかに彩るグラン・ヴァン（偉大なワイン）まで。松本シェフの温もりある一皿とワインの一杯が調和する“1+1が3にも4にもなる感動”を、ぜひカウンターやテーブルで体感してください。
+            </p>
+          </div>
+        </section>
+
+        <!-- 2. ペアリング提案セクション (3セット) -->
+        <section class="pairing-section fade-in-up" id="pairing">
+          <div class="container">
+            <div class="section-header">
+              <span class="section-en-title">Chef & Sommelier Pairing</span>
+              <h2 class="section-ja-title">おすすめペアリング提案</h2>
+              <div class="section-divider-ornament">❖</div>
+              <p class="section-lead">
+                料理の旨味とワインの風味が互いを引き立て合う、極上の組み合わせを3選ご紹介します。
+              </p>
+            </div>
+
+            <div class="pairing-grid">
+              <!-- ペアリング 1 -->
+              <article class="pairing-card">
+                <div class="pairing-thumb">
+                  <img src="https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=800&q=80" alt="黒毛和牛のタリアータとバローロ" loading="lazy">
+                  <span class="pairing-match-badge">Pairing 01</span>
+                </div>
+                <div class="pairing-body">
+                  <h3 class="pairing-dish-name">和牛のタリアータ</h3>
+                  <div class="pairing-wine-name">× バローロ<wbr> デル・コムーネ・<wbr>ディ・セッラルンガ</div>
+                  <p class="pairing-desc">
+                    「ワインの王」と称されるバローロの力強いタンニンと気品ある薔薇のブーケが、ジューシーな和牛赤身の濃厚な旨味・バルサミコのコクと見事に重なり合い、重厚で長い余韻を生み出します。
+                  </p>
+                </div>
+              </article>
+
+              <!-- ペアリング 2 -->
+              <article class="pairing-card">
+                <div class="pairing-thumb">
+                  <img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=800&q=80" alt="鮮魚のアクアパッツァとヴェルメンティーノ" loading="lazy">
+                  <span class="pairing-match-badge">Pairing 02</span>
+                </div>
+                <div class="pairing-body">
+                  <h3 class="pairing-dish-name">鮮魚の<wbr>アクアパッツァ</h3>
+                  <div class="pairing-wine-name">× ヴェルメンティーノ・<wbr>ディ・サルデーニャ</div>
+                  <p class="pairing-desc">
+                    地中海の潮風を思わせる爽やかなミネラル感とフレッシュハーブのアロマを持つサルデーニャの白。アサリと鮮魚から溶け出した魚介出汁の旨味を清々しく引き締めてくれます。
+                  </p>
+                </div>
+              </article>
+
+              <!-- ペアリング 3 -->
+              <article class="pairing-card">
+                <div class="pairing-thumb">
+                  <img src="assets/images/tagliatelle_bolognese_1791549140643.jpg" alt="自家製ボロネーゼとキャンティ・クラシコ" loading="lazy">
+                  <span class="pairing-match-badge">Pairing 03</span>
+                </div>
+                <div class="pairing-body">
+                  <h3 class="pairing-dish-name">自家製タリアテッレ<wbr> ボロネーゼ</h3>
+                  <div class="pairing-wine-name">× キャンティ・クラシコ<wbr> リゼルヴァ</div>
+                  <p class="pairing-desc">
+                    サンジョヴェーゼ種特有の心地よい酸味とチェリーの果実味、樽熟成のスパイス香が、じっくり煮込んだ牛挽肉のラグーソースの油分を軽やかに包み込み、次の一口を誘います。
+                  </p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. ワインリスト一覧 (赤5 / 白4 / 泡3) -->
+        <div id="wine-list">
+
+          <!-- 赤ワイン (5種類) -->
+          <section class="wine-category-block fade-in-up">
+            <div class="wine-category-title">
+              <div class="wine-cat-main">
+                <span class="wine-cat-icon">🍷</span>
+                <h2 class="wine-cat-name">
+                  <span class="wine-cat-name-ja">赤ワイン</span>
+                  <span class="wine-cat-name-en">(Vino Rosso)</span>
+                </h2>
+              </div>
+              <span class="wine-cat-count">5 Selections</span>
+            </div>
+
+            <div class="wine-list-grid">
+              <!-- 赤 1 -->
+              <article class="wine-card">
+                <div class="wine-card-thumb">
+                  <img src="https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?auto=format&fit=crop&w=800&q=80" alt="バローロ トラヴァリーニ" loading="lazy">
+                </div>
+                <div class="wine-card-body">
+                  <div>
+                    <div class="wine-header">
+                      <h3 class="wine-name-ja">バローロ トラヴァリーニ</h3>
+                    </div>
+                    <div class="wine-name-en">Barolo DOCG / Massolino</div>
+                    <div class="wine-meta">
+                      <span>産地: ピエモンテ州</span>
+                      <span>品種: ネッビオーロ 100%</span>
+                    </div>
+                    <p class="wine-taste-desc">
+                      スミレやドライチェリーの深遠な芳香と、きめ細かく強靭なタンニン。偉大なヴィンテージを誇るピエモンテの至宝です。
+                    </p>
+                  </div>
+                  <div class="wine-price-row">
+                    <div class="wine-price-item">
+                      <span class="wine-price-label">Glass</span>
+                      <span class="wine-price-val">¥1,800</span>
+                    </div>
+                    <div class="wine-price-item">
+                      <span class="wine-price-label">Bottle</span>
+                      <span class="wine-price-val">¥12,500</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 赤 2 -->
+              <article class="wine-card">
+                <div class="wine-card-thumb">
+                  <img src="https://images.unsplash.com/photo-1474722883778-792e7990302f?auto=format&fit=crop&w=800&q=80" alt="キャンティ・クラシコ リゼルヴァ" loading="lazy">
+                </div>
+                <div class="wine-card-body">
+                  <div>
+                    <div class="wine-header">
+                      <h3 class="wine-name-ja">キャンティ・クラシコ<wbr> リゼルヴァ</h3>
+                    </div>
+                    <div class="wine-name-en">Chianti Classico Riserva / Castellare</div>
+                    <div class="wine-meta">
+                      <span>産地: トスカーナ州</span>
+                      <span>品種: サンジョヴェーゼ 95%, カナイオーロ 5%</span>
+                    </div>
+                    <p class="wine-taste-desc">
+                      熟したプラムやスパイス、タバコの複雑なアロマ。しっかりとした骨格とエレガントな酸味のバランスが抜群です。
+                    </p>
+                  </div>
+                  <div class="wine-price-row">
+                    <div class="wine-price-item">
+                      <span class="wine-price-label">Glass</span>
+                      <span class="wine-price-val">¥1,300</span>
+                    </div>
+                    <div class="wine-price-item">
+                      <span class="wine-price-label">Bottle</span>
+                      <span class="wine-price-val">¥7,800</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 赤 3 -->
+              <article class="wine-card">
+                <div class="wine-card-thumb">
+                  <!-- アマローネ・デッラ・ヴァルポリチェッラ（重厚な赤ワイン）の正常画像 -->
+                  <img src="assets/images/wine_amarone_valpolicella.jpg" alt="アマローネ・デッラ・ヴァルポリチェッラ" loading="lazy">
+                </div>
+                <div class="wine-card-body">
+                  <div>
+                    <div class="wine-header">
+                      <h3 class="wine-name-ja">アマローネ・デッラ・<wbr>ヴァルポリチェッラ</h3>
+                    </div>
+                    <div class="wine-name-en">Amarone della Valpolicella / Tommasi</div>
+                    <div class="wine-meta">
+                      <span>産地: ヴェネト州</span>
+                      <span>品種: コルヴィーナ, ロンディネッラ</span>
+                    </div>
+                    <p class="wine-taste-desc">
+                      陰干し葡萄（アパッシメント）から生まれる濃厚で芳醇な果実味。ドライフルーツやカカオのニュアンスを持つフルボディ。
+                    </p>
+                  </div>
+                  <div class="wine-price-row">
+                    <div class="wine-price-item">
+                      <span class="wine-price-label">Glass</span>
+                      <span class="wine-price-val">¥2,100</span>
+                    </div>
+                    <div class="wine-price-item">
+                      <span class="wine-price-label">Bottle</span>
+                      <span class="wine-price-val">¥14,800</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 赤 4 -->
+              <article class="wine-card">
+                <div class="wine-card-thumb">
+                  <img src="https://images.unsplash.com/photo-1569919659476-f0852f6834b7?auto=format&fit=crop&w=800&q=80" alt="バルベーラ・ダルバ" loading="lazy">
+                </div>
+                <div class="wine-card-body">
+                  <div>
+                    <div class="wine-header">
+                      <h3 class="wine-name-ja">バルベーラ・ダルバ</h3>
+                    </div>
+                    <div class="wine-name-en">Barbera d'Alba / Bruno Giacosa</div>
+                    <div class="wine-meta">
+                      <span>産地: ピエモンテ州</span>
+                      <span>品種: バルベーラ 100%</span>
+                    </div>
+                    <p class="wine-taste-desc">
+                      ジューシーな黒系ベリーの果実味と、生き生きとしたフレッシュな酸。日常に寄り添う親しみやすさと品格を両立。
+                    </p>
+                  </div>
+                  <div class="wine-price-row">
+                    <div class="wine-price-item">
+                      <span class="wine-price-label">Glass</span>
+                      <span class="wine-price-val">¥950</span>
+                    </div>
+                    <div class="wine-price-item">
+                      <span class="wine-price-label">Bottle</span>
+                      <span class="wine-price-val">¥5,200</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 赤 5 -->
+              <article class="wine-card">
+                <div class="wine-card-thumb">
+                  <img src="https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&w=800&q=80" alt="エトナ・ロッソ" loading="lazy">
+                </div>
+                <div class="wine-card-body">
+                  <div>
+                    <div class="wine-header">
+                      <h3 class="wine-name-ja">エトナ・ロッソ</h3>
+                    </div>
+                    <div class="wine-name-en">Etna Rosso / Tenuta delle Terre Nere</div>
+                    <div class="wine-meta">
+                      <span>産地: シチリア州</span>
+                      <span>品種: ネレッロ・マスカレーゼ 100%</span>
+                    </div>
+                    <p class="wine-taste-desc">
+                      活火山エトナの火山灰土壌が生む「南のピノ・ノワール」。透明感のあるルビー色で、ミネラルと野イチゴの繊細な風味。
+                    </p>
+                  </div>
+                  <div class="wine-price-row">
+                    <div class="wine-price-item">
+                      <span class="wine-price-label">Glass</span>
+                      <span class="wine-price-val">¥1,100</span>
+                    </div>
+                    <div class="wine-price-item">
+                      <span class="wine-price-label">Bottle</span>
+                      <span class="wine-price-val">¥6,400</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- 白ワイン (4種類) -->
+          <section class="wine-category-block fade-in-up">
+            <div class="wine-category-title">
+              <div class="wine-cat-main">
+                <span class="wine-cat-icon">🥂</span>
+                <h2 class="wine-cat-name">
+                  <span class="wine-cat-name-ja">白ワイン</span>
+                  <span class="wine-cat-name-en">(Vino Bianco)</span>
+                </h2>
+              </div>
+              <span class="wine-cat-count">4 Selections</span>
+            </div>
+
+            <div class="wine-list-grid">
+              <!-- 白 1 -->
+              <article class="wine-card">
+                <div class="wine-card-thumb">
+                  <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=800&q=80" alt="ヴェルメンティーノ・ディ・サルデーニャ" loading="lazy">
+                </div>
+                <div class="wine-card-body">
+                  <div>
+                    <div class="wine-header">
+                      <h3 class="wine-name-ja">ヴェルメンティーノ・<wbr>ディ・サルデーニャ</h3>
+                    </div>
+                    <div class="wine-name-en">Vermentino di Sardegna / Argiolas</div>
+                    <div class="wine-meta">
+                      <span>産地: サルデーニャ州</span>
+                      <span>品種: ヴェルメンティーノ 100%</span>
+                    </div>
+                    <p class="wine-taste-desc">
+                      白い花や柑橘類の爽快なアロマと、地中海の海風を感じるミネラル感。魚介料理全般に寄り添う万能の白です。
+                    </p>
+                  </div>
+                  <div class="wine-price-row">
+                    <div class="wine-price-item">
+                      <span class="wine-price-label">Glass</span>
+                      <span class="wine-price-val">¥900</span>
+                    </div>
+                    <div class="wine-price-item">
+                      <span class="wine-price-label">Bottle</span>
+                      <span class="wine-price-val">¥4,800</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 白 2 -->
+              <article class="wine-card">
+                <div class="wine-card-thumb">
+                  <!-- ガヴィ・デル・コムーネ・ディ・ガヴィ（エレガントな辛口白ワイン）の正常画像 -->
+                  <img src="assets/images/wine_gavi_di_gavi.jpg" alt="ガヴィ・デル・コムーネ・ディ・ガヴィ" loading="lazy">
+                </div>
+                <div class="wine-card-body">
+                  <div>
+                    <div class="wine-header">
+                      <h3 class="wine-name-ja">ガヴィ・デル・コムーネ・<wbr>ディ・ガヴィ</h3>
+                    </div>
+                    <div class="wine-name-en">Gavi di Gavi / La Scolca</div>
+                    <div class="wine-meta">
+                      <span>産地: ピエモンテ州</span>
+                      <span>品種: コルテーゼ 100%</span>
+                    </div>
+                    <p class="wine-taste-desc">
+                      青リンゴやライムのような瑞々しい果実味とキレのある美しい酸味。北イタリア屈指のエレガントな辛口白ワイン。
+                    </p>
+                  </div>
+                  <div class="wine-price-row">
+                    <div class="wine-price-item">
+                      <span class="wine-price-label">Glass</span>
+                      <span class="wine-price-val">¥1,150</span>
+                    </div>
+                    <div class="wine-price-item">
+                      <span class="wine-price-label">Bottle</span>
+                      <span class="wine-price-val">¥6,800</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 白 3 -->
+              <article class="wine-card">
+                <div class="wine-card-thumb">
+                  <img src="https://images.unsplash.com/photo-1472214103451-9374bd1c798e?auto=format&fit=crop&w=800&q=80" alt="ソアーヴェ・クラシコ" loading="lazy">
+                </div>
+                <div class="wine-card-body">
+                  <div>
+                    <div class="wine-header">
+                      <h3 class="wine-name-ja">ソアーヴェ・クラシコ</h3>
+                    </div>
+                    <div class="wine-name-en">Soave Classico / Pieropan</div>
+                    <div class="wine-meta">
+                      <span>産地: ヴェネト州</span>
+                      <span>品種: ガルガーネガ 85%, トレッビアーノ 15%</span>
+                    </div>
+                    <p class="wine-taste-desc">
+                      アーモンドやカモミールのニュアンス。歴史ある単一畑で収穫されたぶどうならではの深いコクと長い余韻が特徴です。
+                    </p>
+                  </div>
+                  <div class="wine-price-row">
+                    <div class="wine-price-item">
+                      <span class="wine-price-label">Glass</span>
+                      <span class="wine-price-val">¥1,050</span>
+                    </div>
+                    <div class="wine-price-item">
+                      <span class="wine-price-label">Bottle</span>
+                      <span class="wine-price-val">¥5,900</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 白 4 -->
+              <article class="wine-card">
+                <div class="wine-card-thumb">
+                  <!-- グレコ・ディ・トゥーフォ（凝縮感のあるリッチな白ワイン）の正常画像 -->
+                  <img src="assets/images/wine_greco_di_tufo.jpg" alt="グレコ・ディ・トゥーフォ" loading="lazy">
+                </div>
+                <div class="wine-card-body">
+                  <div>
+                    <div class="wine-header">
+                      <h3 class="wine-name-ja">グレコ・ディ・トゥーフォ</h3>
+                    </div>
+                    <div class="wine-name-en">Greco di Tufo / Feudi di San Gregorio</div>
+                    <div class="wine-meta">
+                      <span>産地: カンパーニャ州</span>
+                      <span>品種: グレコ 100%</span>
+                    </div>
+                    <p class="wine-taste-desc">
+                      洋梨や白桃の豊かな香りと厚みのある果実味。凝縮感があり、カルボナーラやチーズ料理とも好相性です。
+                    </p>
+                  </div>
+                  <div class="wine-price-row">
+                    <div class="wine-price-item">
+                      <span class="wine-price-label">Glass</span>
+                      <span class="wine-price-val">¥1,250</span>
+                    </div>
+                    <div class="wine-price-item">
+                      <span class="wine-price-label">Bottle</span>
+                      <span class="wine-price-val">¥7,200</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- スパークリングワイン (3種類) -->
+          <section class="wine-category-block fade-in-up">
+            <div class="wine-category-title">
+              <div class="wine-cat-main">
+                <span class="wine-cat-icon">✨</span>
+                <h2 class="wine-cat-name">
+                  <span class="wine-cat-name-ja">スパークリングワイン</span>
+                  <span class="wine-cat-name-en">(Spumante)</span>
+                </h2>
+              </div>
+              <span class="wine-cat-count">3 Selections</span>
+            </div>
+
+            <div class="wine-list-grid">
+              <!-- 泡 1 -->
+              <article class="wine-card">
+                <div class="wine-card-thumb">
+                  <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=800&q=80" alt="プロセッコ スーペリオーレ DOCG" loading="lazy">
+                </div>
+                <div class="wine-card-body">
+                  <div>
+                    <div class="wine-header">
+                      <h3 class="wine-name-ja">プロセッコ スーペリオーレ<wbr> DOCG</h3>
+                    </div>
+                    <div class="wine-name-en">Prosecco Superiore DOCG Brut / Nino Franco</div>
+                    <div class="wine-meta">
+                      <span>産地: ヴェネト州</span>
+                      <span>品種: グレーラ 100%</span>
+                    </div>
+                    <p class="wine-taste-desc">
+                      きめ細やかな泡立ちと、青リンゴや洋梨の爽快なアロマ。軽やかで心地よい喉越しは乾杯の最初の一杯に最適です。
+                    </p>
+                  </div>
+                  <div class="wine-price-row">
+                    <div class="wine-price-item">
+                      <span class="wine-price-label">Glass</span>
+                      <span class="wine-price-val">¥950</span>
+                    </div>
+                    <div class="wine-price-item">
+                      <span class="wine-price-label">Bottle</span>
+                      <span class="wine-price-val">¥4,500</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 泡 2 -->
+              <article class="wine-card">
+                <div class="wine-card-thumb">
+                  <!-- フランチャコルタ・サテン（きめ細やかな泡立ちの最高峰スパークリング）の正常画像 -->
+                  <img src="assets/images/wine_franciacorta_saten.jpg" alt="フランチャコルタ・サテン" loading="lazy">
+                </div>
+                <div class="wine-card-body">
+                  <div>
+                    <div class="wine-header">
+                      <h3 class="wine-name-ja">フランチャコルタ・サテン</h3>
+                    </div>
+                    <div class="wine-name-en">Franciacorta Sàten / Bellavista</div>
+                    <div class="wine-meta">
+                      <span>産地: ロンバルディア州</span>
+                      <span>品種: シャルドネ 100%</span>
+                    </div>
+                    <p class="wine-taste-desc">
+                      シャンパーニュと同じ瓶内二次発酵で造られる最高峰スパークリング。絹（サテン）のように滑らかな泡とトースト香。
+                    </p>
+                  </div>
+                  <div class="wine-price-row">
+                    <div class="wine-price-item">
+                      <span class="wine-price-label">Glass</span>
+                      <span class="wine-price-val">¥1,900</span>
+                    </div>
+                    <div class="wine-price-item">
+                      <span class="wine-price-label">Bottle</span>
+                      <span class="wine-price-val">¥13,000</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 泡 3 -->
+              <article class="wine-card">
+                <div class="wine-card-thumb">
+                  <img src="https://images.unsplash.com/photo-1541480601022-2308c0f02487?auto=format&fit=crop&w=800&q=80" alt="スプマンテ・ロゼ ブリュット" loading="lazy">
+                </div>
+                <div class="wine-card-body">
+                  <div>
+                    <div class="wine-header">
+                      <h3 class="wine-name-ja">スプマンテ・ロゼ<wbr> ブリュット</h3>
+                    </div>
+                    <div class="wine-name-en">Ferrari Rosé Brut / Ferrari</div>
+                    <div class="wine-meta">
+                      <span>産地: トレンティーノ州</span>
+                      <span>品種: ピノ・ネロ 60%, シャルドネ 40%</span>
+                    </div>
+                    <p class="wine-taste-desc">
+                      可憐なサーモンピンク。野イチゴやラズベリーの優美な香りと、シャープな酸。記念日のお祝いに華を添える一杯。
+                    </p>
+                  </div>
+                  <div class="wine-price-row">
+                    <div class="wine-price-item">
+                      <span class="wine-price-label">Glass</span>
+                      <span class="wine-price-val">¥1,600</span>
+                    </div>
+                    <div class="wine-price-item">
+                      <span class="wine-price-label">Bottle</span>
+                      <span class="wine-price-val">¥9,800</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <!-- フローティング予約ボタン -->
+  <a href="reservation.html" class="floating-reserve-cta" aria-label="オンライン席予約はこちら">
+    <svg viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"/></svg>
+    <span>オンライン予約</span>
+  </a>
+
+  <!-- フッター -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="index.html" class="footer-logo">Trattoria <span>SOLE</span></a>
+          <p class="footer-concept">
+            「一皿から広がる、イタリアの豊かな時間。」<br>
+            創業15年の確かな技と温もりあふれるおもてなしで、特別なひとときをお届けします。
+          </p>
+          <div class="footer-address-info">
+            <p>📍 〒151-0064 東京都渋谷区上原1-XX-X</p>
+            <p>🚃 小田急線・東京メトロ千代田線「代々木上原駅」南口より徒歩3分</p>
+            <p class="footer-tel">TEL: 03-XXXX-XXXX</p>
+          </div>
+        </div>
+
+        <div class="footer-nav">
+          <h3 class="footer-heading">Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">トップページ (Home)</a></li>
+            <li><a href="menu.html">お料理メニュー (Menu)</a></li>
+            <li><a href="wine.html">ワインリスト (Wine)</a></li>
+            <li><a href="reservation.html">オンライン予約 (Reservation)</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-info">
+          <h3 class="footer-heading">Opening Hours</h3>
+          <dl class="footer-hours-table">
+            <dt>【ランチ】</dt>
+            <dd>11:30 〜 14:00 (L.O. 13:30)</dd>
+            <dt>【ディナー】</dt>
+            <dd>17:30 〜 22:00 (L.O. 21:00)</dd>
+            <dt>【定休日】</dt>
+            <dd>毎週月曜日・第2火曜日</dd>
+          </dl>
+          <div class="footer-sns">
+            <a href="https://instagram.com" class="sns-btn" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            </a>
+            <a href="https://facebook.com" class="sns-btn" aria-label="Facebook" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2011-2026 Trattoria SOLE All Rights Reserved.</p>
+        <p>代々木上原 イタリアン レストラン</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

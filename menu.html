@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>お料理メニュー | Trattoria SOLE（トラットリア ソーレ）代々木上原</title>
+  <meta name="description" content="Trattoria SOLEのメニュー一覧。「一皿から広がる、イタリアの豊かな時間。」旬素材の前菜、手打ち生パスタ、本格肉・鮮魚のメイン、伝統ドルチェ、記念日コースの全料理を写真付きでご案内します。">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Serif+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- スタイルシート -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+  <!-- ========================================================================
+       ヘッダー (Site Header)
+       ======================================================================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="メニューを開閉する" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <!-- ヘッダー上段エリア（PC表示：中央ロゴ ＆ 右側オンライン予約ボタン） -->
+      <div class="header-top-row">
+        <!-- 中央配置のブランドロゴ -->
+        <div class="header-logo-area">
+          <a href="index.html" class="header-logo">
+            <span class="logo-main">Trattoria <span>SOLE</span></span>
+            <span class="logo-sub">Cucina Italiana dal 2011 • Yoyogi-Uehara</span>
+          </a>
+        </div>
+
+        <!-- ヘッダー右側のオンライン予約ボタン（PC表示：重なりを防ぐ独立配置） -->
+        <a href="reservation.html" class="header-reserve-btn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"/></svg>
+          オンライン予約
+        </a>
+      </div>
+
+      <nav class="site-nav" id="siteNav" aria-label="メインナビゲーション">
+        <ul class="nav-list">
+          <li class="nav-item">
+            <a href="index.html">
+              <span class="en">Home</span>
+              <span class="ja">トップ</span>
+            </a>
+          </li>
+          <li class="nav-item active">
+            <a href="menu.html">
+              <span class="en">Menu</span>
+              <span class="ja">お料理</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="wine.html">
+              <span class="en">Wine</span>
+              <span class="ja">ワイン</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="reservation.html">
+              <span class="en">Reservation</span>
+              <span class="ja">ご予約</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       メインコンテンツ
+       ======================================================================== -->
+  <main>
+
+    <!-- 下層ページヒーロー -->
+    <section class="page-hero" style="background-image: url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1920&q=80');">
+      <div class="page-hero-content">
+        <span class="page-hero-en">Our Menu</span>
+        <h1 class="page-hero-title">お料理メニュー</h1>
+        <p class="page-hero-sub">イタリアの豊かな食卓を、素材の滋味そのままに</p>
+      </div>
+    </section>
+
+    <!-- パンくずリスト -->
+    <nav class="breadcrumbs" aria-label="パンくずリスト">
+      <div class="container">
+        <ol>
+          <li><a href="index.html">ホーム</a></li>
+          <li aria-current="page">お料理メニュー</li>
+        </ol>
+      </div>
+    </nav>
+
+    <!-- メニューコンテンツ -->
+    <div class="menu-page-section">
+      <div class="container">
+
+        <!-- カテゴリ切り替えクイックナビ -->
+        <nav class="menu-category-nav" aria-label="メニューカテゴリー切り替え">
+          <a href="#antipasto" class="category-tab-btn active" data-target="antipasto">前菜 (Antipasto)</a>
+          <a href="#pasta" class="category-tab-btn" data-target="pasta">パスタ (Pasta)</a>
+          <a href="#secondo" class="category-tab-btn" data-target="secondo">メイン (Secondo)</a>
+          <a href="#dolce" class="category-tab-btn" data-target="dolce">ドルチェ (Dolce)</a>
+          <a href="#course-menu" class="category-tab-btn" data-target="course-menu">コース (Course)</a>
+        </nav>
+
+        <!-- 1. 前菜 (Antipasto) -->
+        <section class="menu-group fade-in-up" id="antipasto">
+          <div class="menu-group-header">
+            <span class="menu-group-en">Antipasto</span>
+            <h2 class="menu-group-ja">前菜</h2>
+            <div class="section-divider-ornament">❖</div>
+            <p class="menu-group-desc">彩り鮮やかな旬の恵みとイタリア産素材の前菜でお食事の幕開けを。</p>
+          </div>
+
+          <div class="menu-items-grid">
+            <!-- 1. カプレーゼ -->
+            <article class="menu-item-card">
+              <div class="menu-item-thumb">
+                <img src="assets/images/caprese_salad_1791549094298.jpg" alt="水牛モッツァレラのカプレーゼ" loading="lazy">
+              </div>
+              <div class="menu-item-info">
+                <h3 class="menu-item-name">カプレーゼ</h3>
+                <span class="menu-item-it">Insalata Caprese</span>
+                <p class="menu-item-desc">
+                  カンパーニャ州直送の濃厚な水牛モッツァレラと、高糖度アメーラトマト。摘みたてバジルと極上エクストラバージンオリーブオイルでシンプルに。
+                </p>
+                <div class="menu-item-price">¥1,200 <small style="font-size:0.8rem; font-weight:normal; color:#888;">(税込)</small></div>
+              </div>
+            </article>
+
+            <!-- 2. 生ハムとルッコラ -->
+            <article class="menu-item-card">
+              <div class="menu-item-thumb">
+                <img src="assets/images/prosciutto_arugula_1791549106621.jpg" alt="パルマ産生ハムとルッコラ" loading="lazy">
+              </div>
+              <div class="menu-item-info">
+                <h3 class="menu-item-name">生ハムとルッコラ</h3>
+                <span class="menu-item-it">Prosciutto e Rucola</span>
+                <p class="menu-item-desc">
+                  パルマ産24ヶ月熟成プロシュートを切り立てで。ほろ苦く香り高いオーガニックルッコラと、削りたてパルミジャーノを贅沢に添えて。
+                </p>
+                <div class="menu-item-price">¥1,500 <small style="font-size:0.8rem; font-weight:normal; color:#888;">(税込)</small></div>
+              </div>
+            </article>
+
+            <!-- 3. カルパッチョ -->
+            <article class="menu-item-card">
+              <div class="menu-item-thumb">
+                <img src="assets/images/seafood_carpaccio_1791549118403.jpg" alt="本日鮮魚のカルパッチョ" loading="lazy">
+              </div>
+              <div class="menu-item-info">
+                <h3 class="menu-item-name">カルパッチョ</h3>
+                <span class="menu-item-it">Carpaccio di Pesce del Giorno</span>
+                <p class="menu-item-desc">
+                  毎朝豊洲市場より届く旬の天然鮮魚を使用。シチリア産岩塩、爽やかなレモンヴィネグレット、ディルの香りで引き締めた爽快なひと皿です。
+                </p>
+                <div class="menu-item-price">¥1,800 <small style="font-size:0.8rem; font-weight:normal; color:#888;">(税込)</small></div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- 2. パスタ (Pasta) -->
+        <section class="menu-group fade-in-up" id="pasta">
+          <div class="menu-group-header">
+            <span class="menu-group-en">Pasta</span>
+            <h2 class="menu-group-ja">パスタ</h2>
+            <div class="section-divider-ornament">❖</div>
+            <p class="menu-group-desc">毎日店内で丹精込めて打つ自家製生パスタと、本場仕込みのソース。</p>
+          </div>
+
+          <div class="menu-items-grid">
+            <!-- 4. ボロネーゼ -->
+            <article class="menu-item-card">
+              <div class="menu-item-thumb">
+                <img src="assets/images/tagliatelle_bolognese_1791549140643.jpg" alt="自家製タリアテッレ ボロネーゼ" loading="lazy">
+              </div>
+              <div class="menu-item-info">
+                <h3 class="menu-item-name">自家製タリアテッレ<wbr> ボロネーゼ</h3>
+                <span class="menu-item-it">Tagliatelle alla Bolognese</span>
+                <p class="menu-item-desc">
+                  粗挽き国産牛肉と香味野菜を赤ワインでじっくり煮込んだ秘伝のラグーソース。モチモチとした手打ち平打ち生パスタにコク深いソースが絡みます。
+                </p>
+                <div class="menu-item-price">¥1,600 <small style="font-size:0.8rem; font-weight:normal; color:#888;">(税込)</small></div>
+              </div>
+            </article>
+
+            <!-- 5. ボンゴレビアンコ -->
+            <article class="menu-item-card">
+              <div class="menu-item-thumb">
+                <img src="assets/images/vongole_bianco_1791549152945.jpg" alt="アサリのボンゴレビアンコ" loading="lazy">
+              </div>
+              <div class="menu-item-info">
+                <h3 class="menu-item-name">ボンゴレビアンコ</h3>
+                <span class="menu-item-it">Spaghetti alle Vongole Bianco</span>
+                <p class="menu-item-desc">
+                  大粒の国産アサリから溢れ出る豊かな出汁と、白ワイン、ガーリック、イタリアンパセリ。海の滋味が凝縮した不動のクラシックパスタです。
+                </p>
+                <div class="menu-item-price">¥1,800 <small style="font-size:0.8rem; font-weight:normal; color:#888;">(税込)</small></div>
+              </div>
+            </article>
+
+            <!-- 6. トリュフのカルボナーラ -->
+            <article class="menu-item-card">
+              <div class="menu-item-thumb">
+                <img src="assets/images/truffle_carbonara_1791549163942.jpg" alt="トリュフのカルボナーラ" loading="lazy">
+              </div>
+              <div class="menu-item-info">
+                <h3 class="menu-item-name">トリュフの<wbr>カルボナーラ</h3>
+                <span class="menu-item-it">Carbonara al Tartufo</span>
+                <p class="menu-item-desc">
+                  生クリームを使わず、濃厚な地鶏卵黄とグアンチャーレ、ペコリーノ・ロマーノで仕上げる本場ローマ風。仕上げに削りたて黒トリュフを贅沢に。
+                </p>
+                <div class="menu-item-price">¥2,200 <small style="font-size:0.8rem; font-weight:normal; color:#888;">(税込)</small></div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- 3. メイン (Secondo) -->
+        <section class="menu-group fade-in-up" id="secondo">
+          <div class="menu-group-header">
+            <span class="menu-group-en">Secondo Piatto</span>
+            <h2 class="menu-group-ja">メイン料理</h2>
+            <div class="section-divider-ornament">❖</div>
+            <p class="menu-group-desc">厳選した肉と魚の旨味を豪快かつ繊細に引き出した主菜。</p>
+          </div>
+
+          <div class="menu-items-grid">
+            <!-- 7. 仔牛のミラノ風カツレツ -->
+            <article class="menu-item-card">
+              <div class="menu-item-thumb">
+                <img src="https://images.unsplash.com/photo-1595295333158-4742f28fbd85?auto=format&fit=crop&w=800&q=80" alt="仔牛のミラノ風カツレツ" loading="lazy">
+              </div>
+              <div class="menu-item-info">
+                <h3 class="menu-item-name">仔牛の<wbr>ミラノ風カツレツ</h3>
+                <span class="menu-item-it">Cotoletta alla Milanese</span>
+                <p class="menu-item-desc">
+                  柔らかな仔牛ロースを叩き伸ばし、発酵バターで黄金色にサクッと揚げ焼きに。レモンを絞ってさっぱりとお召し上がりいただく北イタリア伝統の逸品。
+                </p>
+                <div class="menu-item-price">¥2,800 <small style="font-size:0.8rem; font-weight:normal; color:#888;">(税込)</small></div>
+              </div>
+            </article>
+
+            <!-- 8. 鮮魚のアクアパッツァ -->
+            <article class="menu-item-card">
+              <div class="menu-item-thumb">
+                <img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=800&q=80" alt="鮮魚のアクアパッツァ" loading="lazy">
+              </div>
+              <div class="menu-item-info">
+                <h3 class="menu-item-name">鮮魚の<wbr>アクアパッツァ</h3>
+                <span class="menu-item-it">Acqua Pazza di Pesce</span>
+                <p class="menu-item-desc">
+                  丸ごと仕入れた本日の旬魚を、アサリ、ドライトマト、ケッパー、オリーブとともに白ワインと水で煮込みました。スープの一滴まで海の旨味が凝縮。
+                </p>
+                <div class="menu-item-price">¥2,600 <small style="font-size:0.8rem; font-weight:normal; color:#888;">(税込)</small></div>
+              </div>
+            </article>
+
+            <!-- 9. 和牛のタリアータ -->
+            <article class="menu-item-card">
+              <div class="menu-item-thumb">
+                <img src="https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=800&q=80" alt="黒毛和牛のタリアータ" loading="lazy">
+              </div>
+              <div class="menu-item-info">
+                <h3 class="menu-item-name">和牛のタリアータ</h3>
+                <span class="menu-item-it">Tagliata di Manzo</span>
+                <p class="menu-item-desc">
+                  きめ細やかな赤身肉の旨味が際立つ黒毛和牛を香ばしくグリルし、薄切りに。ルッコラ、パルミジャーノ、熟成バルサミコの調和をご堪能ください。
+                </p>
+                <div class="menu-item-price">¥3,500 <small style="font-size:0.8rem; font-weight:normal; color:#888;">(税込)</small></div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- 4. ドルチェ (Dolce) -->
+        <section class="menu-group fade-in-up" id="dolce">
+          <div class="menu-group-header">
+            <span class="menu-group-en">Dolce</span>
+            <h2 class="menu-group-ja">ドルチェ</h2>
+            <div class="section-divider-ornament">❖</div>
+            <p class="menu-group-desc">お食事の最後を飾る、パティシエ自慢の手作りイタリアンスイーツ。</p>
+          </div>
+
+          <div class="menu-items-grid">
+            <!-- 10. ティラミス -->
+            <article class="menu-item-card">
+              <div class="menu-item-thumb">
+                <img src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=800&q=80" alt="伝統のクラシックティラミス" loading="lazy">
+              </div>
+              <div class="menu-item-info">
+                <h3 class="menu-item-name">ティラミス</h3>
+                <span class="menu-item-it">Tiramisù Tradizionale</span>
+                <p class="menu-item-desc">
+                  創業15年守り続ける看板デザート。濃厚なイタリア産マスカルポーネクリームと芳醇なエスプレッソが織りなす至高のハーモニー。
+                </p>
+                <div class="menu-item-price">¥800 <small style="font-size:0.8rem; font-weight:normal; color:#888;">(税込)</small></div>
+              </div>
+            </article>
+
+            <!-- 11. パンナコッタ -->
+            <article class="menu-item-card">
+              <div class="menu-item-thumb">
+                <img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=800&q=80" alt="パンナコッタ ベリーソース" loading="lazy">
+              </div>
+              <div class="menu-item-info">
+                <h3 class="menu-item-name">パンナコッタ</h3>
+                <span class="menu-item-it">Panna Cotta ai Frutti di Bosco</span>
+                <p class="menu-item-desc">
+                  北海道産生クリームとバニラビーンズを贅沢に使用。なめらかな口当たりに、自家製ミックスベリーソースの心地よい酸味が響きます。
+                </p>
+                <div class="menu-item-price">¥700 <small style="font-size:0.8rem; font-weight:normal; color:#888;">(税込)</small></div>
+              </div>
+            </article>
+
+            <!-- 12. 季節のジェラート -->
+            <article class="menu-item-card">
+              <div class="menu-item-thumb">
+                <img src="https://images.unsplash.com/photo-1501443762994-82bd5dace89a?auto=format&fit=crop&w=800&q=80" alt="季節の手作りジェラート" loading="lazy">
+              </div>
+              <div class="menu-item-info">
+                <h3 class="menu-item-name">季節のジェラート</h3>
+                <span class="menu-item-it">Gelato di Stagione</span>
+                <p class="menu-item-desc">
+                  旬のフルーツやシチリア産ピスタチオを使用した本場仕込みの自家製ジェラート。素材そのものの豊かな風味をお楽しみいただけます。
+                </p>
+                <div class="menu-item-price">¥600 <small style="font-size:0.8rem; font-weight:normal; color:#888;">(税込)</small></div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- 5. コースメニュー (Course - 各コース写真付き) -->
+        <section class="menu-group fade-in-up" id="course-menu">
+          <div class="menu-group-header">
+            <span class="menu-group-en">Course Menu</span>
+            <h2 class="menu-group-ja">コースメニュー</h2>
+            <div class="section-divider-ornament">❖</div>
+            <p class="menu-group-desc">記念日や特別な日のお祝い、大切な会食に最適なフルコース。</p>
+          </div>
+
+          <div class="course-detail-grid">
+            <!-- ランチコース（写真付き） -->
+            <div class="course-detail-card">
+              <div class="course-thumb">
+                <img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=800&q=80" alt="ランチコースのパスタと前菜" loading="lazy">
+              </div>
+              <div class="course-detail-body">
+                <span class="course-en-name">Pranzo Course</span>
+                <h3 class="course-title">ランチコース</h3>
+                <div class="course-price">¥3,800 <span>(税込)</span></div>
+                <div style="font-size:0.88rem; color:var(--color-brown-light); margin-bottom:18px;">
+                  ランチタイム限定のお手軽かつ充実のショートコース
+                </div>
+                <ul class="course-features">
+                  <li>本日の彩り前菜盛り合わせ</li>
+                  <li>お好みのパスタ（メニューより1品選択）</li>
+                  <li>自家製ドルチェ</li>
+                  <li>ドリンク（エスプレッソ / 紅茶）</li>
+                </ul>
+                <a href="reservation.html" class="btn btn-outline" style="width:100%; margin-top:auto;">このコースを予約</a>
+              </div>
+            </div>
+
+            <!-- 記念日コース（写真付き・スペシャル） -->
+            <div class="course-detail-card special">
+              <div class="course-thumb">
+                <span class="course-badge">Anniversary Special</span>
+                <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=800&q=80" alt="記念日コースの乾杯と特別ディナー" loading="lazy">
+              </div>
+              <div class="course-detail-body">
+                <span class="course-en-name">Anniversary Course</span>
+                <h3 class="course-title">記念日コース</h3>
+                <div class="course-price" style="color:var(--color-wine);">¥12,000 <span>(税込)</span></div>
+                <div style="font-size:0.88rem; color:var(--color-wine-dark); margin-bottom:18px; font-weight:600;">
+                  お誕生日や結婚記念日に。乾杯酒とメッセージプレート付き
+                </div>
+                <ul class="course-features">
+                  <li>乾杯用 イタリア産スパークリングワイン</li>
+                  <li>シェフ特製 旬の贅沢前菜 2品</li>
+                  <li>手打ちパスタ（トリュフまたは手長海老）</li>
+                  <li>メイン：黒毛和牛のタリアータ</li>
+                  <li>特製ドルチェ ＆ メッセージプレート</li>
+                  <li>カフェ ＆ 小菓子</li>
+                </ul>
+                <a href="reservation.html" class="btn btn-primary" style="width:100%; margin-top:auto;">記念日コースを予約</a>
+              </div>
+            </div>
+
+            <!-- ディナーコース（写真付き） -->
+            <div class="course-detail-card">
+              <div class="course-thumb">
+                <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80" alt="ディナーコースのフルコース料理" loading="lazy">
+              </div>
+              <div class="course-detail-body">
+                <span class="course-en-name">Cena Course</span>
+                <h3 class="course-title">ディナーコース</h3>
+                <div class="course-price">¥8,500 <span>(税込)</span></div>
+                <div style="font-size:0.88rem; color:var(--color-brown-light); margin-bottom:18px;">
+                  前菜からメインまで、SOLEの魅力を余すところなく味わう標準コース
+                </div>
+                <ul class="course-features">
+                  <li>季節の前菜 2品盛り合わせ</li>
+                  <li>本日のスペシャリテパスタ</li>
+                  <li>メイン料理（鮮魚のアクアパッツァ または 仔牛料理）</li>
+                  <li>本日のパティシエ特製ドルチェ</li>
+                  <li>食後のカフェ（エスプレッソ / ハーブティー）</li>
+                </ul>
+                <a href="reservation.html" class="btn btn-outline" style="width:100%; margin-top:auto;">このコースを予約</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+  </main>
+
+  <!-- フローティング予約ボタン -->
+  <a href="reservation.html" class="floating-reserve-cta" aria-label="オンライン席予約はこちら">
+    <svg viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"/></svg>
+    <span>オンライン予約</span>
+  </a>
+
+  <!-- フッター -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="index.html" class="footer-logo">Trattoria <span>SOLE</span></a>
+          <p class="footer-concept">
+            「一皿から広がる、イタリアの豊かな時間。」<br>
+            創業15年の確かな技と温もりあふれるおもてなしで、特別なひとときをお届けします。
+          </p>
+          <div class="footer-address-info">
+            <p>📍 〒151-0064 東京都渋谷区上原1-XX-X</p>
+            <p>🚃 小田急線・東京メトロ千代田線「代々木上原駅」南口より徒歩3分</p>
+            <p class="footer-tel">TEL: 03-XXXX-XXXX</p>
+          </div>
+        </div>
+
+        <div class="footer-nav">
+          <h3 class="footer-heading">Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">トップページ (Home)</a></li>
+            <li><a href="menu.html">お料理メニュー (Menu)</a></li>
+            <li><a href="wine.html">ワインリスト (Wine)</a></li>
+            <li><a href="reservation.html">オンライン予約 (Reservation)</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-info">
+          <h3 class="footer-heading">Opening Hours</h3>
+          <dl class="footer-hours-table">
+            <dt>【ランチ】</dt>
+            <dd>11:30 〜 14:00 (L.O. 13:30)</dd>
+            <dt>【ディナー】</dt>
+            <dd>17:30 〜 22:00 (L.O. 21:00)</dd>
+            <dt>【定休日】</dt>
+            <dd>毎週月曜日・第2火曜日</dd>
+          </dl>
+          <div class="footer-sns">
+            <a href="https://instagram.com" class="sns-btn" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            </a>
+            <a href="https://facebook.com" class="sns-btn" aria-label="Facebook" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2011-2026 Trattoria SOLE All Rights Reserved.</p>
+        <p>代々木上原 イタリアン レストラン</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
